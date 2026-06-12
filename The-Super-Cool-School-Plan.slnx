@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="the-super-cool-school-plan.client/the-super-cool-school-plan.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj" />
+</Solution>

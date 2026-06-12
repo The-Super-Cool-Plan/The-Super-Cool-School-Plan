@@ -1,0 +1,6 @@
+@The_Super_Cool_School_Plan.Server_HostAddress = http://localhost:5273
+
+GET {{The_Super_Cool_School_Plan.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
