@@ -1,0 +1,16 @@
+# Exported from Render on 2026-06-16T03:08:15Z
+version: "1"
+projects:
+- name: The-Super-Cool-Project
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: The-Super-Cool-School-Plan
+      runtime: docker
+      repo: https://github.com/The-Super-Cool-Plan/The-Super-Cool-School-Plan
+      plan: free
+      region: oregon
+      dockerContext: .
+      dockerfilePath: ./The-Super-Cool-School-Plan.Server/Dockerfile
+      autoDeployTrigger: commit
