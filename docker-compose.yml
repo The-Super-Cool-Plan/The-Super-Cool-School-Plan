@@ -1,0 +1,6 @@
+services:
+  the-super-cool-school-plan.server:
+    build:
+      context: .
+      dockerfile: The-Super-Cool-School-Plan.Server/Dockerfile
+    env_file: The-Super-Cool-School-Plan.Server/Properties/.env
