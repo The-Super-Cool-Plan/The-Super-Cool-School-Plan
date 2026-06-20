@@ -7,6 +7,13 @@ WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
+# syntax=docker/dockerfile:1.4
+#RUN --mount=type=secret,id=_env,dst=/tmp/env \
+	#export $(cat /tmp/env | xargs) && \
+	#echo "APP_UID=$APP_UID" && \
+	#echo "APP_GID=$APP_GID" && \
+	#groupadd -g $APP_GID appgroup && \
+	#useradd -u $APP_UID -g appgroup -s /bin/bash -m appuser
 
 # This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS with-node
@@ -15,7 +22,7 @@ RUN apt-get install curl
 RUN curl -sL https://deb.nodesource.com/setup_20.x | bash
 RUN apt-get -y install nodejs
 
-
+# This stage is used to build the service project
 FROM with-node AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
@@ -36,3 +43,5 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "The-Super-Cool-School-Plan.Server.dll"]
+
+
