@@ -1,4 +1,8 @@
 <Solution>
+  <Project Path="docker-compose.dcproj">
+    <BuildDependency Project="the-super-cool-school-plan.client/the-super-cool-school-plan.client.esproj" />
+    <Build />
+  </Project>
   <Project Path="the-super-cool-school-plan.client/the-super-cool-school-plan.client.esproj">
     <Build />
     <Deploy />
