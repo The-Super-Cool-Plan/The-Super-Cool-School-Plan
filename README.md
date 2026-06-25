@@ -12,7 +12,7 @@
 ![Static Badge](https://img.shields.io/badge/TSCSP-repo-red?logo=github)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-10.0-blue?logo=dotnet)
 ![Render.com](https://img.shields.io/badge/Render.com-deploy-green?logo=render)
-![Neon.tech](https://img.shields.io/badge/Neon.tech-database-yellow?logo=neon)
+![Neon.tech](https://img.shields.io/badge/Neon.tech-database-purple?logo=neon)
 [![creativecommons.org](https://img.shields.io/badge/license-CC_BY--SA_3.0-blue)](https://creativecommons.org/licenses/by-sa/3.0/)
 ![Discord](https://img.shields.io/badge/Discord-The--Super--cool--school--plan--group-purple?logo=discord)
 <nav class="table-of-contents" style="margin-bottom: 20px;" border="1" cellpadding="5">
