@@ -23,7 +23,7 @@ EXPOSE 8081
 #RUN apt-get -y install nodejs
 
 # This stage is used to build the service project
-FROM with-node AS build
+FROM base AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj", "The-Super-Cool-School-Plan.Server/"]
