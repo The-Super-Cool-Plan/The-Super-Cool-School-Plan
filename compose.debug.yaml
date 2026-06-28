@@ -1,0 +1,34 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  tscspcore:
+    image: tscspcore
+    build:
+      context: .
+      dockerfile: TSCSP.Core/Dockerfile
+      args:
+        - configuration=Debug
+    ports:
+      #- 8080:8080
+      #- 8081:8081
+      - 8082:8082
+      - 8083:8083
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - CONNECTIONSTRINGS__DefaultConnection=Server=tscspcore;Database=tscspcore;User Id=sa;Password=Your_password123;TrustServerCertificate=True 
+    volumes:
+      - ~/.vsdbg:/remote_debugger:rw
+  The-Super-Cool-School-Plan.Server:
+    image: The-Super-Cool-School-Plan.server
+    build:
+      context: .
+      dockerfile: The-Super-Cool-School-Plan.Server/Dockerfile
+      args:
+        - configuration=Debug
+    ports:
+      - 8080:8080
+      - 8081:8081
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ~/.vsdbg:/remote_debugger:rw
