@@ -35,7 +35,7 @@
 
     class StudentManager
     {
-        private List<Student> students = new List<Student>();
+        private readonly List<Student> students = new List<Student>();
 
         public void AddStudent(Student student)
         {
