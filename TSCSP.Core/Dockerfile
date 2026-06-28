@@ -18,14 +18,14 @@ WORKDIR "/src/TSCSP.Core"
 RUN dotnet build "TSCSP.Core.csproj" -c $configuration -o /app/build
 
 FROM build AS publish
-RUN addgroup -S appgroup \
-	&& adduser -S appuser -G appgroup
+#RUN addgroup -S appgroup \
+#	&& adduser -S appuser -G appgroup
 ARG configuration=Release
 RUN dotnet publish "TSCSP.Core.csproj" -c $configuration -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
-COPY --from=publish /etc/passwd /etc/passwd
-USER appuser
+#COPY --from=publish /etc/passwd /etc/passwd
+USER app
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "TSCSP.Core.dll"]
