@@ -4,3 +4,8 @@ services:
       context: .
       dockerfile: The-Super-Cool-School-Plan.Server/Dockerfile
     env_file: The-Super-Cool-School-Plan.Server/Properties/.env
+  TSCPS.Core:
+    build:
+      context: .
+      dockerfile: TSCSP.Core/Dockerfile
+    env_file: TSCSP.Core/Properties/.env
