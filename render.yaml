@@ -1,9 +1,9 @@
 # Exported from Render on 2026-06-16T03:08:15Z
-version: "1"
+version: "1.1"
 projects:
 - name: The-Super-Cool-Project
   environments:
-  - name: Production
+  - name: TheSuperCoolLab
     services:
     - type: web
       name: The-Super-Cool-School-Plan
@@ -12,5 +12,5 @@ projects:
       plan: free
       region: oregon
       dockerContext: .
-      dockerfilePath: ./The-Super-Cool-School-Plan.Server/Dockerfile
+      dockerfilePath: ./TSCSP.Core/Dockerfile
       autoDeployTrigger: commit
