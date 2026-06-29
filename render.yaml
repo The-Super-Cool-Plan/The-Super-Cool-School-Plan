@@ -14,3 +14,6 @@ projects:
       dockerContext: .
       dockerfilePath: ./TSCSP.Core/Dockerfile
       autoDeployTrigger: commit
+      envars:
+      - key: PORT
+        value: 10000
