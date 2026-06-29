@@ -14,7 +14,7 @@ ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["TSCSP.Core/TSCSP.Core.csproj", "TSCSP.Core/"]
 RUN dotnet restore "./TSCSP.Core/TSCSP.Core.csproj"
-COPY . .
+COPY TSCSP.Core/ ./TSCSP.Core/
 WORKDIR "/src/TSCSP.Core"
 RUN dotnet build "./TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
