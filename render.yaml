@@ -1,9 +1,9 @@
 # Exported from Render on 2026-06-16T03:08:15Z
-version: "1.1"
+version: "1.2"
 projects:
 - name: The-Super-Cool-Project
   environments:
-  - name: TheSuperCoolLab
+  - name: Production
     services:
     - type: web
       name: The-Super-Cool-School-Plan
