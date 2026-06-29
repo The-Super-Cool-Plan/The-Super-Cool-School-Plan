@@ -29,6 +29,11 @@ namespace TSCSP.Core
             
             app.MapRazorPages()
                .WithStaticAssets();
+            Console.WriteLine("Files in /app:");
+            foreach (var file in Directory.GetFiles("/app", "*", SearchOption.AllDirectories))
+            {
+                Console.WriteLine(file);
+            }
 
             app.Run();
         }
