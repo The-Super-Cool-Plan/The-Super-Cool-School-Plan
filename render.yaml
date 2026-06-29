@@ -1,5 +1,5 @@
 # Exported from Render on 2026-06-16T03:08:15Z
-version: "1.2"
+version: "1"
 projects:
 - name: The-Super-Cool-Project
   environments:
@@ -14,6 +14,3 @@ projects:
       dockerContext: .
       dockerfilePath: ./TSCSP.Core/Dockerfile
       autoDeployTrigger: commit
-      envars:
-      - key: PORT
-        value: 10000
