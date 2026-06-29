@@ -26,6 +26,7 @@ namespace TSCSP.Core
             app.UseAuthorization();
 
             app.MapStaticAssets();
+            app.UseStaticFiles();
             app.MapRazorPages()
                .WithStaticAssets();
 
