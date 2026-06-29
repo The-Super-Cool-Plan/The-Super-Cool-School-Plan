@@ -22,8 +22,11 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
-# Copy the entire solution
-COPY . .
+## Copy the entire solution
+#COPY . .
+
+# Copy ONLY the project folder
+COPY TSCSP.Core/ ./TSCSP.Core/
 
 # Restore using the correct path
 RUN dotnet restore "TSCSP.Core/TSCSP.Core.csproj"
