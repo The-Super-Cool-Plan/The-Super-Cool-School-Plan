@@ -2,6 +2,10 @@
   <Folder Name="/src/">
     <Project Path="src/TestExample/TestExample.csproj" />
   </Folder>
-  <Project Path="The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj" />
-  <Project Path="TSCSP.Core/TSCSP.Core.csproj" Id="c0e8cc1b-b1d7-460e-a53e-033d748e7fc6" />
+  <Project Path="The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj">
+    <Build Solution="Release|*" Project="false" />
+  </Project>
+  <Project Path="TSCSP.Core/TSCSP.Core.csproj" Id="c0e8cc1b-b1d7-460e-a53e-033d748e7fc6">
+    <BuildDependency Project="src/TestExample/TestExample.csproj" />
+  </Project>
 </Solution>
