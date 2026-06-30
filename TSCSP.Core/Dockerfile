@@ -4,35 +4,32 @@
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
 WORKDIR /app
-EXPOSE 8080
-EXPOSE 8081
 
-
-## This stage is used to build the service project
-#FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-#ARG BUILD_CONFIGURATION=Release
-#WORKDIR /src
-#COPY ["TSCSP.Core/TSCSP.Core.csproj", "TSCSP.Core/"]
-#RUN dotnet restore "./TSCSP.Core/TSCSP.Core.csproj"
-#COPY TSCSP.Core/ ./TSCSP.Core/
-#WORKDIR "/src/TSCSP.Core"
-#RUN dotnet build "./TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/build
-
+# This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+COPY ["TSCSP.Core/TSCSP.Core.csproj", "TSCSP.Core/"]
+RUN dotnet restore "./TSCSP.Core/TSCSP.Core.csproj"
+COPY . .
+WORKDIR "/src/TSCSP.Core"
+RUN dotnet build "./TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-## Copy the entire solution
-#COPY . .
-
-# Copy ONLY the project folder
-COPY TSCSP.Core/ ./TSCSP.Core/
-
-# Restore using the correct path
-RUN dotnet restore "TSCSP.Core/TSCSP.Core.csproj"
-
-# Build using the correct path
-RUN dotnet build "TSCSP.Core/TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/build
+#FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+#ARG BUILD_CONFIGURATION=Release
+#WORKDIR /src
+#
+### Copy the entire solution
+##COPY . .
+#
+## Copy ONLY the project folder
+#COPY TSCSP.Core/ ./TSCSP.Core/
+#
+## Restore using the correct path
+#RUN dotnet restore "TSCSP.Core/TSCSP.Core.csproj"
+#
+## Build using the correct path
+#RUN dotnet build "TSCSP.Core/TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 
 ## This stage is used to publish the service project to be copied to the final stage
@@ -42,11 +39,16 @@ RUN dotnet build "TSCSP.Core/TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "TSCSP.Core/TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=true
+RUN dotnet publish "TSCSP.Core/TSCSP.Core.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+
+ENV ASPNETCORE_ENVIRONMENT=Production
+EXPOSE 8080
+EXPOSE 8081
+
 ENTRYPOINT ["dotnet", "TSCSP.Core.dll"]
