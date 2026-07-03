@@ -8,8 +8,13 @@ WORKDIR /app
 # This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
+RUN apt-get update && apt-get upgrade -y \
+	&& apt install -y \
+	dos2unix\
+	python3
 WORKDIR /src
 COPY ["TSCSP.Core/TSCSP.Core.csproj", "TSCSP.Core/"]
+COPY ["src/**/*.csproj", "**/"]
 RUN dotnet restore "./TSCSP.Core/TSCSP.Core.csproj"
 COPY . .
 WORKDIR "/src/TSCSP.Core"
