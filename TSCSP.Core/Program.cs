@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using TSCSP.Core.Context;
+
 namespace TSCSP.Core
 {
     public class Program
@@ -7,6 +10,10 @@ namespace TSCSP.Core
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
+            string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+            // Add services to the container.
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
             builder.Services.AddRazorPages();
 
             var app = builder.Build();
