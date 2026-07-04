@@ -2,6 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/TestExample/TestExample.csproj" />
   </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
   <Project Path="The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj">
     <Build Solution="Release|*" Project="false" />
   </Project>

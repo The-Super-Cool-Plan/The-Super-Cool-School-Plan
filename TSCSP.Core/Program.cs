@@ -15,7 +15,7 @@ namespace TSCSP.Core
             // Add services to the container.
             builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
             builder.Services.AddRazorPages();
-
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
