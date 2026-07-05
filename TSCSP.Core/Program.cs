@@ -3,7 +3,7 @@ using ContextCollector;
 
 namespace TSCSP.Core
 {
-    public class Program
+    public static class Program
     {
         public static void Main(string[] args)
         {
@@ -26,8 +26,6 @@ namespace TSCSP.Core
                 app.UseHsts();
             }
 
-            //app.UseHttpsRedirection();
-
             app.UseRouting();
 
             app.UseAuthorization();
@@ -36,10 +34,13 @@ namespace TSCSP.Core
             
             app.MapRazorPages()
                .WithStaticAssets();
-            Console.WriteLine("Files in /app:");
-            foreach (var file in Directory.GetFiles("/app", "*", SearchOption.AllDirectories))
+            if (!app.Environment.IsDevelopment())
             {
-                Console.WriteLine(file);
+                Console.WriteLine("Files in /app:");
+                foreach (var file in Directory.GetFiles("/app", "*", SearchOption.AllDirectories))
+                {
+                    Console.WriteLine(file);
+                }
             }
 
             app.Run();

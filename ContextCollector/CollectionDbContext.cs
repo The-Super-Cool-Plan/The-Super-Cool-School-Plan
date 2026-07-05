@@ -6,12 +6,8 @@ using System.Reflection;
 
 namespace ContextCollector
 {
-    public class CollectionDbContext : DbContext
+    public class CollectionDbContext(DbContextOptions<CollectionDbContext> options) : DbContext(options)
     {
-        public CollectionDbContext(DbContextOptions<CollectionDbContext> options) : base(options)
-        {
-        }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
