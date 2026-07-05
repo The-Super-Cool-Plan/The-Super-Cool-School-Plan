@@ -2,6 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/TestExample/TestExample.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/TSCSP.Core.MSTests/TscspMSTests.csproj" />
+  </Folder>
   <Project Path="ContextCollector/ContextCollector.csproj" />
   <Project Path="docker-compose.dcproj">
     <Build />
