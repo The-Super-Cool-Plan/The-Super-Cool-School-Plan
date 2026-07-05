@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TSCSP.Core.Context;
+using ContextCollector;
 
 namespace TSCSP.Core
 {
@@ -13,7 +13,7 @@ namespace TSCSP.Core
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
-            builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+            builder.Services.AddDbContext<CollectionDbContext>(options => options.UseNpgsql(connectionString, b => b.MigrationsAssembly("ContextCollector")));
             builder.Services.AddRazorPages();
             
             var app = builder.Build();

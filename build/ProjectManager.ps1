@@ -28,7 +28,7 @@ $solutionPath = $solutionFile.FullName
 Write-Host "Using solution file: $solutionPath"
 
 # Main project file
-$mainProject = Join-Path $solutionDir "TSCSP.Core/TSCSP.Core.csproj"
+$mainProject = Join-Path $solutionDir "ContextCollector/ContextCollector.csproj"
 Write-Host "Main project file: $mainProject"
 
 # Load XML
@@ -52,7 +52,7 @@ if($projects.Count -eq 0) {
 foreach ($proj in $projects) {
     $projFull = $proj.FullName
 
-    # Compute relative path from TSCSP.Core.csproj
+    # Compute relative path from ContextCollector.csproj
     $relativePath = Get-RelativePath (Split-Path $mainProject) $projFull
 
     Write-Host "Relative project path: $relativePath"

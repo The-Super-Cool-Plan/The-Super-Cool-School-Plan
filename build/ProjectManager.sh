@@ -19,7 +19,7 @@ fi
 echo "Using solution file: $SOLUTION_FILE"
 
 # Main project file
-MAIN_PROJECT="$SOLUTION_DIR/TSCSP.Core/TSCSP.Core.csproj"
+MAIN_PROJECT="$SOLUTION_DIR/ContextCollector/ContextCollector.csproj"
 echo "Main project file: $MAIN_PROJECT"
 
 # Directory containing the main project

@@ -16,6 +16,7 @@ RUN apt-get update && apt-get upgrade -y \
 WORKDIR /src
 COPY ["TSCSP.Core/TSCSP.Core.csproj", "TSCSP.Core/"]
 COPY ["src/**/*.csproj", "**/"]
+COPY ["ContextCollector/ContextCollector.csproj", "ContextCollector/"]
 RUN dotnet restore "./TSCSP.Core/TSCSP.Core.csproj"
 COPY . .
 WORKDIR "/src/TSCSP.Core"
