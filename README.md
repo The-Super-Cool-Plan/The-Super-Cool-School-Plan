@@ -15,6 +15,8 @@
 ![Neon.tech](https://img.shields.io/badge/Neon.tech-database-yellow?logo=neon)
 [![creativecommons.org](https://img.shields.io/badge/license-CC_BY--SA_3.0-blue)](https://creativecommons.org/licenses/by-sa/3.0/)
 ![Discord](https://img.shields.io/badge/Discord-The--Super--cool--school--plan--group-purple?logo=discord)
+![Infisical](https://img.shields.io/badge/Infisical-Secret--Management--Tool-orange?logo=inf)
+
 <nav class="table-of-contents" style="margin-bottom: 20px;" border="1" cellpadding="5">
 	TOC
 	<li><a href="#project-vision-and-description">1. Project Vision and Description</a></li>
