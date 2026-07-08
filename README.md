@@ -17,56 +17,65 @@
 ![Discord](https://img.shields.io/badge/Discord-The--Super--cool--school--plan--group-purple?logo=discord)
 ![Infisical](https://img.shields.io/badge/Infisical-Secret--Management--Tool-orange?logo=inf)
 
-<nav class="table-of-contents" style="margin-bottom: 20px;" border="1" cellpadding="5">
-	TOC
-	<li><a href="#project-vision-and-description">1. Project Vision and Description</a></li>
-	<li><a href="#project-scope">Project Scope</a></li>
-	<li><a href="#project-objectives">Project Objectives</a></li>
-	<li><a href="#team-roles">2. Team Roles</a></li>
-	<li><a href="#development-team-responsibilities">Development Team Responsibilities</a></li>
-	<li><a href="#team-collaboration-and-methodology">3. Team Collaboration and Methodology</a></li>
-	<li><a href="#communication-methods">Communication Methods</a></li>
-	<li><a href="#scrum-practices">Scrum Practices Include:</a></li>
-	<li><a href="#definition-of-done">4. The Definition of “Done”</a></li>
-	<li><a href="#product-design">5. Product Design</a></li>
-	<li><a href="#high-level-system-design">5.1 High-Level System Design	7</a></li>
-	<li><a href="#student-information-management-design">5.2 Student Information Management Design	8</a></li>
-	<li><a href="#main-functions">Main Functions	8</a></li>
-	<li><a href="#use-case-diagram">Use case Diagram- (US-1 through US-9)	8</a></li>
-	<li><a href="#actors">Actors:	8</a></li>
-	<li><a href="#use-cases">Use Cases:	8</a></li>
-	<li><a href="#relationships">Relationships:	8</a></li>
-	<li><a href="#security-concerns">Security Concerns	9</a></li>
-	<li><a href="#student-performance-management-design">5.3 Student Performance Management Design	9</a></li>
-	<li><a href="#activity-flow">Activity Flow	9</a></li>
-	<li><a href="#design-components">Design Components	10</a></li>
-	<li><a href="#security-concerns">Security Concerns	10</a></li>
-	<li><a href="#teacher-information-management-design">5.4 Teacher Information Management Design	10</a></li>
-	<li><a href="#activity-flow">Activity Flow	10</a></li>
-	<li><a href="#security-concerns">Security Concerns	11</a></li>
-	<li><a href="#classroom-management-design">5.5 Classroom Management Design	11</a></li>
-	<li><a href="#main-functions">Main Functions	11</a></li>
-	<li><a href="#business-rules">Business Rules	12</a></li>
-	<li><a href="#security-and-user-access-management-design">5.6 Security and User Access Management Design	13</a></li>
-	<li><a href="#user-roles">User Roles	13</a></li>
-	<li><a href="#security-features">Security Features	13</a></li>
-	<li><a href="#authentication-features">Authentication Features	13</a></li>
-	<li><a href="#audit-logging">Audit Logging	13</a></li>
-	<li><a href="#system-integration-testing-and-documentation-design">5.7 System Integration, Testing, and Documentation Design	14</a></li>
-	<li><a href="#quality-assurance-functions">Quality Assurance Functions	14</a></li>
-	<li><a href="#backend-functions">Backend Functions	14</a></li>
-	<li><a href="#security-and-nonfunctional-requirements">5.8 Security and Nonfunctional Requirements	15</a></li>
-	<li><a href="#security">Security	15</a></li>
-	<li><a href="#performance">Performance	15</a></li>
-	<li><a href="#availability">Availability	15</a></li>
-	<li><a href="#maintainability">Maintainability	15</a></li>
-	<li><a href="#sprint-1-retrospective-summary-report">6. Sprint 1 Retrospective Summary Report	15</a></li>
-	<li><a href="#sprint-2-retrospective-summary-report">7. Sprint 2 Retrospective Summary Report	15</a></li>
-	<li><a href="#references">8. References	15</a></li>
-</nav>
+# Table of Contents
 
+<details>
+ <summary><strong>Project Vision and Description</strong></summary>
+ <ul>
+ <li><a href="#project-scope">Project Scope</a></li>
+ <li><a href="#project-objectives">Project Objectives</a></li>
+ </ul>
+</details>
 
- 
+<details>
+ <summary><strong>Team Roles</strong></summary>
+ <ul>
+ <li><a href="#development-team-responsibilities">Development Team Responsibilities</a></li>
+ </ul>
+</details>
+
+<details>
+ <summary><strong>Team Collaboration and Methodology</strong></summary>
+ <ul>
+ <li><a href="#communication-methods">Communication Methods</a></li>
+ <li><a href="#scrum-practices">Scrum Practices</a></li>
+ </ul>
+</details>
+
+<details>
+ <summary><strong>Definition of Done</strong></summary>
+ <ul>
+ <li><a href="#definition-of-done">Definition of Done</a></li>
+ </ul>
+</details>
+
+<details>
+ <summary><strong>Product Design</strong></summary>
+ <ul>
+ <li><a href="#high-level-system-design">High-Level System Design</a></li>
+ <li><a href="#student-information-management-design">Student Information Management Design</a></li>
+ <li><a href="#student-performance-management-design">Student Performance Management Design</a></li>
+ <li><a href="#teacher-information-management-design">Teacher Information Management Design</a></li>
+ <li><a href="#classroom-management-design">Classroom Management Design</a></li>
+ <li><a href="#security-and-user-access-management-design">Security and User Access Management Design</a></li>
+ <li><a href="#system-integration-testing-and-documentation-design">System Integration, Testing, and Documentation Design</a></li>
+ <li><a href="#security-and-nonfunctional-requirements">Security and Nonfunctional Requirements</a></li>
+</details>
+
+<details>
+ <summary><strong>Sprint Retrospective Summary Reports</strong></summary>
+ <ul>
+ <li><a href="#sprint-1-retrospective-summary-report">Sprint 1 Retrospective Summary Report</a></li>
+ <li><a href="#sprint-2-retrospective-summary-report">Sprint 2 Retrospective Summary Report</a></li>
+ </ul>
+</details>
+
+<details>
+ <summary><strong>References</strong></summary>
+ <ul>
+ <li><a href="#references">References</a></li>
+ </ul>
+</details> 
 
 # 1. Project Vision and Description
 
@@ -80,12 +89,12 @@ The software will be web-based, allowing authorized users to securely access the
 # Project Scope
 
 
-Student Information Management: Mary Z. will manage student records including names, student IDs, grade levels, contact information, attendance, and parent or guardian details.
-Student Performance Management: Andrew Stockwell will manage academic performance data including examination results, assignment grades, GPA tracking, student progress, and teacher feedback.
-Teacher Information Management: Amber Stone will maintain teacher information including qualifications, certifications, subjects taught, schedules, and classroom assignments.
-Classroom Management: Miguel V. will manage classroom scheduling, teacher assignments, student enrollment, lesson allocation, and ensure classrooms maintain the maximum capacity of 20 students.
-Security and User Access Management: James Elledge will manage who can access what information. This includes protection of sensitive student information, staff data, and institutional records to ensure compliance with privacy laws.
-System Integration, Testing, & Documentation: Joshua P. will be responsible for system integration, testing, bug tracking, documentation, and ensuring that all modules function together properly within the School Management System.
+- Student Information Management: Mary Z. will manage student records including names, student IDs, grade levels, contact information, attendance, and parent or guardian details.
+- Student Performance Management: Andrew Stockwell will manage academic performance data including examination results, assignment grades, GPA tracking, student progress, and teacher feedback.
+- Teacher Information Management: Amber Stone will maintain teacher information including qualifications, certifications, subjects taught, schedules, and classroom assignments.
+- Classroom Management: Miguel V. will manage classroom scheduling, teacher assignments, student enrollment, lesson allocation, and ensure classrooms maintain the maximum capacity of 20 students.
+- Security and User Access Management: James Elledge will manage who can access what information. This includes protection of sensitive student information, staff data, and institutional records to ensure compliance with privacy laws.
+- System Integration, Testing, & Documentation: Joshua P. will be responsible for system integration, testing, bug tracking, documentation, and ensuring that all modules function together properly within the School Management System.
 
 # Project Objectives
 
@@ -147,7 +156,7 @@ Scrum Practices Include:
 For example, classroom management functionality will only be considered complete when teacher assignments, student limits, and classroom scheduling work properly and have been reviewed by the team.
 
 # 5. Product Design
-
+![Design Diagram](./resources/project_architecture.jpg)
 
 # 5.1 High-Level System Design
 
@@ -161,46 +170,56 @@ The Super Cool School Plan is designed as a web-based school management platform
  
 # 5.2 Student Information Management Design
 
-The Student Information Management module allows administrators to manage student records, attendance, contact information, and parent or guardian information.
-Main Functions
-Create Student Profiles
-Update Student Records
-Search Student Records
-Manage Attendance
-Manage Parent and Guardian Information
-Use case Diagram- (US-1 through US-9)
-Actors:
-  Administrator
-  Teacher
-  System Administrator
-  Developer
-Use Cases:
-  ManageStudentProfiles
-  ManageTeacherProfiles
-  EnterGradesAndExams
-  GenerateGPAReports
-  ScheduleClasses
-  ManageEnrollment
-  SecureLogin
-  BackendSetup
-  SystemTesting
-Relationships:
-  Administrator --> ManageStudentProfiles
-  Administrator --> ManageTeacherProfiles
-  Administrator --> ScheduleClasses
-  Administrator --> ManageEnrollment
-  Teacher --> EnterGradesAndExams
-  Teacher --> GenerateGPAReports
-  SystemAdministrator --> SecureLogin
-  Developer --> BackendSetup
-  Developer --> SystemTesting
-Security Concerns
-•	Only authorized users may edit student records.
-•	Parent and guardian information must remain protected.
-•	Unauthorized access attempts should be logged.
+## The Student Information Management module allows administrators to manage student records, attendance, contact information, and parent or guardian information.
+### Main Functions
+  - Create Student Profiles
+  - Update Student Records
+  - Search Student Records
+  - Manage Attendance
+  - Manage Parent and Guardian Information
+## Use case Diagram- (US-1 through US-9)
+### Actors:
+  - Administrator
+  - Teacher
+  - System Administrator
+  - Developer
+### Use Cases:
+  - ManageStudentProfiles
+  - ManageTeacherProfiles
+  - EnterGradesAndExams
+  - GenerateGPAReports
+  - ScheduleClasses
+  - ManageEnrollment
+  - SecureLogin
+  - BackendSetup
+  - SystemTesting
+### Relationships:
+  - Administrator --> ManageStudentProfiles
+  - Administrator --> ManageTeacherProfiles
+  - Administrator --> ScheduleClasses
+  - Administrator --> ManageEnrollment
+  - Teacher --> EnterGradesAndExams
+  - Teacher --> GenerateGPAReports
+  - SystemAdministrator --> SecureLogin
+  - Developer --> BackendSetup
+  - Developer --> SystemTesting
+### Security Concerns
+  - Only authorized users may edit student records.
+  - Parent and guardian information must remain protected.
+  - Unauthorized access attempts should be logged.
 
 # 5.3 Student Performance Management Design
 The Student Performance Management module allows authorized teachers and administrators to manage student academic records, examination scores, GPA calculations, and progress reports.
+```mermaid
+flowchart TD
+	A[Teacher Login] --> B[Verify Teacher Access]
+	B[Verify Teacher Access] --> C[Select Assigned Class]
+	C[Select Assigned Class] --> D[Select Student]
+	D[Select Student] --> E[Enter Grade]
+	E[Enter Grade] --> F[Validate Grade]
+	G[Validate Grade] --> H[Save Grade]
+	H[Save Grade] --> I[Update GPA]
+	I[Update GPA] --> J[Generate Progress Report]
 
 Activity Flow
 Teacher Login
