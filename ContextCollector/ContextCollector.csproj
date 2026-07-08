@@ -30,5 +30,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\src\TestExample\TestExample.csproj" />
+    <ProjectReference Include="..\src\AnotherLib\AnotherLib.csproj" />
   </ItemGroup>
 </Project>

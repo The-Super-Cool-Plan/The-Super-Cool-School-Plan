@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/AnotherLib/AnotherLib.csproj" Id="c6ced18a-7473-4d03-9775-e6727316aade" />
     <Project Path="src/TestExample/TestExample.csproj" />
   </Folder>
   <Folder Name="/Tests/">

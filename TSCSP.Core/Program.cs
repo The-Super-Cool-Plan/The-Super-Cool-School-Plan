@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ContextCollector;
+using TSCSP.Core.Pages.Crud;
 
 namespace TSCSP.Core
 {
@@ -33,8 +34,8 @@ namespace TSCSP.Core
 
             app.MapStaticAssets();
             
-            app.MapRazorPages()
-               .WithStaticAssets();
+            app.MapRazorPages();
+            // TODO app.MapGet("/crud/{entity}", CrudRouter.Handle);
             if (!app.Environment.IsDevelopment())
             {
                 Console.WriteLine("Files in /app:");

@@ -46,9 +46,6 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Services\" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\ContextCollector\ContextCollector.csproj" />
   </ItemGroup>
 </Project>
