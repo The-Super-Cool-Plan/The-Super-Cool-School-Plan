@@ -197,15 +197,19 @@ The Student Information Management module allows administrators to manage studen
   - BackendSetup
   - SystemTesting
 ### Relationships:
-  - Administrator --> ManageStudentProfiles
-  - Administrator --> ManageTeacherProfiles
-  - Administrator --> ScheduleClasses
-  - Administrator --> ManageEnrollment
-  - Teacher --> EnterGradesAndExams
-  - Teacher --> GenerateGPAReports
-  - SystemAdministrator --> SecureLogin
-  - Developer --> BackendSetup
-  - Developer --> SystemTesting
+```mermaid
+graph TD
+	A[Administrator] --> B[ManageStudentProfiles]
+	A[Administrator] --> C[ManageTeacherProfiles]
+	A[Administrator] --> D[ScheduleClasses]
+	A[Administrator] --> E[ManageEnrollment]
+	F[Teacher] --> G[EnterGradesAndExams]
+	F[Teacher] --> H[GenerateGPAReports]
+	I[SystemAdministrator] --> J[SecureLogin]
+	K[Developer] --> L[BackendSetup]
+	K[Developer] --> M[SystemTesting]
+```
+
 ### Security Concerns
   - Only authorized users may edit student records.
   - Parent and guardian information must remain protected.
@@ -257,3 +261,29 @@ flowchart TD
 - Miguel V.
 - James Elledge
 - Joshua P.
+
+# Made With ❤️ by The Super Cool School Plan Team
+
+## Tools and Technologies Used
+- Visual Studio Code
+- Visual Studio 2026 Community Edition
+- .NET 10.0 SDK
+- ASP.NET Core 10.0
+- Entity Framework Core 10.0
+- Docker 24.0
+- Render.com
+- Neon.tech
+- Infisical
+- Discord
+- GitHub
+- Mermaid.js
+- Markdown
+- SonarQube
+- PowerShell
+- Bash
+- Ubuntu 24.04 LTS
+- Windows 11 Pro
+- Nvidia Overlay
+- Microsoft Clipchamp
+- OBS Studio
+- Fine Code Coverage
