@@ -160,17 +160,20 @@ For example, classroom management functionality will only be considered complete
 
 # 5.1 High-Level System Design
 
-Technology Stack
-Frontend: React
-Backend: ASP.NET Core
-Database: SQL Server
-Version Control: GitHub
-Development Methodology: Agile Scrum
+ - Technology Stack
+	|Functionality|Technology|
+	|:-----------|:---------|
+	|Frontend|React|
+	|Backend|ASP.NET Core|
+	|Database|SQL Server|
+	|Version Control|GitHub|
+	|Development Methodology|Agile Scrum|
+
 The Super Cool School Plan is designed as a web-based school management platform that supports student information management, student performance tracking, teacher information management, classroom scheduling, enrollment management, security, and system integration. The system follows a layered architecture to support maintainability, scalability, security, and future expansion during development in CS492.
  
 # 5.2 Student Information Management Design
 
-## The Student Information Management module allows administrators to manage student records, attendance, contact information, and parent or guardian information.
+The Student Information Management module allows administrators to manage student records, attendance, contact information, and parent or guardian information.
 ### Main Functions
   - Create Student Profiles
   - Update Student Records
@@ -210,6 +213,8 @@ The Super Cool School Plan is designed as a web-based school management platform
 
 # 5.3 Student Performance Management Design
 The Student Performance Management module allows authorized teachers and administrators to manage student academic records, examination scores, GPA calculations, and progress reports.
+
+## Activity Flow Diagram for Grade Entry and GPA Calculation
 ```mermaid
 flowchart TD
 	A[Teacher Login] --> B[Verify Teacher Access]
@@ -220,36 +225,21 @@ flowchart TD
 	G[Validate Grade] --> H[Save Grade]
 	H[Save Grade] --> I[Update GPA]
 	I[Update GPA] --> J[Generate Progress Report]
+```
 
-Activity Flow
-Teacher Login
-↓
-Verify Teacher Access
-↓
-Select Assigned Class
-↓
-Select Student
-↓
-Enter Grade
-↓
-Validate Grade
-↓
-Save Grade
-↓
-Update GPA
-↓
-Generate Progress Report
-Design Components
-Component	                                                                      Purpose
-Grade Entry Form	                                                          Allows grade entry
-Grade Validation	                                                          Prevents invalid grades
-GPA Calculation	                                                          Calculates GPA automatically
-Progress Reports	                                                          Displays student progress
-Academic Records Database	                                    Stores academic data
-Security Concerns
-•	Only authorized teachers may edit grades.
-•	Grade changes must be logged.
-•	Student academic records must be protected.
+## Design Components
+| Component | Purpose |
+|:-----------|:---------|
+| Grade Entry Form | Allows grade entry |
+| Grade Validation | Prevents invalid grades |
+| GPA Calculation | Calculates GPA automatically |
+| Progress Reports | Displays student progress |
+| Academic Records Database | Stores academic data |
+
+ ### Security Concerns
+  - Only authorized teachers may edit grades.
+  - Grade changes must be logged.
+  - Student academic records must be protected.
 
 
 # References
