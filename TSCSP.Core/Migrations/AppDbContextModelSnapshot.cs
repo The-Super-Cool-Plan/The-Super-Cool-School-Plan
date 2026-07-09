@@ -23,39 +23,34 @@ namespace TSCSP.Core.Migrations
 
             modelBuilder.Entity("TestExample.Models.TestModel", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
-                    b.Property<int?>("TestModelid")
-                        .HasColumnType("integer");
-
                     b.Property<int>("TypeId")
                         .HasColumnType("integer");
 
-                    b.HasKey("id");
-
-                    b.HasIndex("TestModelid");
+                    b.HasKey("Id");
 
                     b.ToTable("Users");
                 });
 
             modelBuilder.Entity("TestExample.Models.Types", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("TestModelid")
+                    b.Property<int?>("TestModelId")
                         .HasColumnType("integer");
 
                     b.Property<string>("TypeName")
@@ -63,31 +58,22 @@ namespace TSCSP.Core.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
-                    b.HasKey("id");
+                    b.HasKey("Id");
 
-                    b.HasIndex("TestModelid");
+                    b.HasIndex("TestModelId");
 
                     b.ToTable("Types");
-                });
-
-            modelBuilder.Entity("TestExample.Models.TestModel", b =>
-                {
-                    b.HasOne("TestExample.Models.TestModel", null)
-                        .WithMany("Model")
-                        .HasForeignKey("TestModelid");
                 });
 
             modelBuilder.Entity("TestExample.Models.Types", b =>
                 {
                     b.HasOne("TestExample.Models.TestModel", null)
                         .WithMany("Type")
-                        .HasForeignKey("TestModelid");
+                        .HasForeignKey("TestModelId");
                 });
 
             modelBuilder.Entity("TestExample.Models.TestModel", b =>
                 {
-                    b.Navigation("Model");
-
                     b.Navigation("Type");
                 });
 #pragma warning restore 612, 618

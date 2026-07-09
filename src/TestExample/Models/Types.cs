@@ -6,6 +6,6 @@ namespace TestExample.Models
     {
         [Required]
         [StringLength(10, MinimumLength = 5)]
-        public string TypeName { get; set; } = "Default";
+        public string TypeName { get; set; } = default!;
     }
 }

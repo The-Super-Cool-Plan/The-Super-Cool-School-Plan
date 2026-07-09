@@ -18,17 +18,11 @@ namespace TSCSP.Core.Migrations
                     id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Name = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
-                    TypeId = table.Column<int>(type: "integer", nullable: false),
-                    TestModelid = table.Column<int>(type: "integer", nullable: true)
+                    TypeId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.id);
-                    table.ForeignKey(
-                        name: "FK_Users_Users_TestModelid",
-                        column: x => x.TestModelid,
-                        principalTable: "Users",
-                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -53,11 +47,6 @@ namespace TSCSP.Core.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_Types_TestModelid",
                 table: "Types",
-                column: "TestModelid");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Users_TestModelid",
-                table: "Users",
                 column: "TestModelid");
         }
 

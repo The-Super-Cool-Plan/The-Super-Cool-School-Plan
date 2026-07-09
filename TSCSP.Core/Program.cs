@@ -1,11 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using TSCSP.Core.Context;
+using ContextCollector;
+using TSCSP.Core.Pages.Crud;
 
 namespace TSCSP.Core
 {
     public class Program
     {
-        public static void Main(string[] args)
+        protected Program() { } // Prevents instantiation of the Program class
+        private static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -13,9 +15,9 @@ namespace TSCSP.Core
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
-            builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+            builder.Services.AddDbContext<CollectionDbContext>(options => options.UseNpgsql(connectionString, b => b.MigrationsAssembly("ContextCollector")));
             builder.Services.AddRazorPages();
-
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -26,20 +28,21 @@ namespace TSCSP.Core
                 app.UseHsts();
             }
 
-            //app.UseHttpsRedirection();
-
             app.UseRouting();
 
             app.UseAuthorization();
 
             app.MapStaticAssets();
             
-            app.MapRazorPages()
-               .WithStaticAssets();
-            Console.WriteLine("Files in /app:");
-            foreach (var file in Directory.GetFiles("/app", "*", SearchOption.AllDirectories))
+            app.MapRazorPages();
+            // TODO app.MapGet("/crud/{entity}", CrudRouter.Handle);
+            if (!app.Environment.IsDevelopment())
             {
-                Console.WriteLine(file);
+                Console.WriteLine("Files in /app:");
+                foreach (var file in Directory.GetFiles("/app", "*", SearchOption.AllDirectories))
+                {
+                    Console.WriteLine(file);
+                }
             }
 
             app.Run();

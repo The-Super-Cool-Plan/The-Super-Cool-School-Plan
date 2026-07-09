@@ -11,7 +11,7 @@ using TSCSP.Core.Context;
 namespace TSCSP.Core.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260702085002_InitialCreate")]
+    [Migration("20260704080833_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -37,15 +37,10 @@ namespace TSCSP.Core.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
-                    b.Property<int?>("TestModelid")
-                        .HasColumnType("integer");
-
                     b.Property<int>("TypeId")
                         .HasColumnType("integer");
 
                     b.HasKey("id");
-
-                    b.HasIndex("TestModelid");
 
                     b.ToTable("Users");
                 });
@@ -73,13 +68,6 @@ namespace TSCSP.Core.Migrations
                     b.ToTable("Types");
                 });
 
-            modelBuilder.Entity("TestExample.Models.TestModel", b =>
-                {
-                    b.HasOne("TestExample.Models.TestModel", null)
-                        .WithMany("Model")
-                        .HasForeignKey("TestModelid");
-                });
-
             modelBuilder.Entity("TestExample.Models.Types", b =>
                 {
                     b.HasOne("TestExample.Models.TestModel", null)
@@ -89,8 +77,6 @@ namespace TSCSP.Core.Migrations
 
             modelBuilder.Entity("TestExample.Models.TestModel", b =>
                 {
-                    b.Navigation("Model");
-
                     b.Navigation("Type");
                 });
 #pragma warning restore 612, 618

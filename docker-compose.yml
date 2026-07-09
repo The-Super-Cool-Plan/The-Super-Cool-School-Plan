@@ -1,0 +1,7 @@
+services:
+  tscsp.core:
+    image: ${DOCKER_REGISTRY-}tscspcore
+    build:
+      context: .
+      dockerfile: TSCSP.Core/Dockerfile
+    env_file: /build/.env
