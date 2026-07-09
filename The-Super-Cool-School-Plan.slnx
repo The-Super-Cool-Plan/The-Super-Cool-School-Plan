@@ -1,10 +1,17 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/AnotherLib/AnotherLib.csproj" Id="c6ced18a-7473-4d03-9775-e6727316aade" />
     <Project Path="src/TestExample/TestExample.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/TSCSP.Core.MSTests/TscspMSTests.csproj" />
+  </Folder>
+  <Project Path="ContextCollector/ContextCollector.csproj" />
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
-  <Project Path="The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj" />
-  <Project Path="TSCSP.Core/TSCSP.Core.csproj" />
+  <Project Path="The-Super-Cool-School-Plan.Server/The-Super-Cool-School-Plan.Server.csproj">
+    <Build Solution="Release|*" Project="false" />
+  </Project>
+  <Project Path="TSCSP.Core/TSCSP.Core.csproj" Id="c0e8cc1b-b1d7-460e-a53e-033d748e7fc6" />
 </Solution>

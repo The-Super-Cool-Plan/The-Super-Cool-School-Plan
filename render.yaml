@@ -12,5 +12,5 @@ projects:
       plan: free
       region: oregon
       dockerContext: .
-      dockerfilePath: ./The-Super-Cool-School-Plan.Server/Dockerfile
+      dockerfilePath: ./TSCSP.Core/Dockerfile
       autoDeployTrigger: commit

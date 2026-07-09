@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace TSCSP.Core.Pages;
-
-public class IndexModel : PageModel
+namespace TSCSP.Core.Pages
 {
-    public void OnGet()
+    public class IndexModel : PageModel
     {
+        public void OnGet()
+        {
 
+        }
     }
 }
