@@ -1,23 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using ContextCollector;
 using TSCSP.Core.Pages.Crud;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Npgsql;
+using TSCSP.Core.Data;
 
-// Add services to the container.
-builder.Services.AddRazorPages();
-
-builder.Services.ConfigureApplicationCookie(options =>
-{
-    options.Cookie.HttpOnly = true;
-    options.SlidingExpiration = true;
-    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-    options.LoginPath = "/Account/Login";
-    options.AccessDeniedPath = "/Account/AccessDenied";
-});
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
 namespace TSCSP.Core
 {
     public class Program
@@ -31,9 +19,28 @@ namespace TSCSP.Core
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
-            builder.Services.AddDbContext<CollectionDbContext>(options => options.UseNpgsql(connectionString, b => b.MigrationsAssembly("ContextCollector")));
+            builder.Services.AddDbContext<TSCSPCoreContext>(options => options.UseNpgsql(connectionString));
+
+            builder.Services.AddDefaultIdentity<ApplicationUser>(options => 
+                options.SignIn.RequireConfirmedAccount = true)
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<TSCSPCoreContext>();
+
             builder.Services.AddRazorPages();
-            
+
+            //builder.Services.AddDefaultIdentity<IdentityUser>()
+            //    .AddRoles<IdentityRole>();
+
+            //// contribution by steedAngus aka James Elledge
+            //builder.Services.ConfigureApplicationCookie(options =>
+            //{
+            //    options.Cookie.HttpOnly = true;
+            //    options.SlidingExpiration = true;
+            //    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+            //    options.LoginPath = "/Account/Login";
+            //    options.AccessDeniedPath = "/Account/AccessDenied";
+            //});
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -45,7 +52,7 @@ namespace TSCSP.Core
             }
 
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
