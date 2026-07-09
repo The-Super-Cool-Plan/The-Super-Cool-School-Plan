@@ -282,7 +282,7 @@ flowchart TD
 - PowerShell
 - Bash
 - Ubuntu 24.04 LTS
-- Windows 11 Pro
+- Windows
 - Nvidia Overlay
 - Microsoft Clipchamp
 - OBS Studio
