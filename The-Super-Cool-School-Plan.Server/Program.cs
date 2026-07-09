@@ -1,44 +1,56 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using The_Super_Cool_School_Plan.Server.Data;
+using TSCSP.Core.Identity;
 
-namespace The_Super_Cool_School_Plan.Server
-{
-    public class Program
+var builder = WebApplication.CreateBuilder(args);
+
+// DB
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Identity
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
-            
-            //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
-            string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-            // Add services to the container.
-            builder.Services.AddDbContext<NeonDbContext>(options => options.UseNpgsql(connectionString));
+        // Password policy
+        options.Password.RequiredLength = 12;
+        options.Password.RequireDigit = true;
+        options.Password.RequireUppercase = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireNonAlphanumeric = true;
 
-            builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+        // Lockout
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
 
-            var app = builder.Build();
+        // User
+        options.User.RequireUniqueEmail = true;
+    })
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
 
-            app.UseDefaultFiles();
-            app.MapStaticAssets();
+// Cookie settings
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.SlidingExpiration = true;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.MapOpenApi();
-            }
+builder.Services.AddRazorPages(); // or MVC if you’re using controllers
 
-            app.UseHttpsRedirection();
+var app = builder.Build();
 
-            app.UseAuthorization();
+app.UseHttpsRedirection();
+app.UseStaticFiles();
 
+app.UseRouting();
 
-            app.MapControllers();
+app.UseAuthentication();
+app.UseAuthorization();
 
-            app.MapFallbackToFile("/index.html");
+app.MapRazorPages(); // or MapControllerRoute
 
-            app.Run();
-        }
-    }
-}
+app.Run();
