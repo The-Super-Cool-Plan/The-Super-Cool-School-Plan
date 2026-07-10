@@ -16,6 +16,22 @@
                 <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
             </form>
         </li>
+        @if (User.IsInRole("Teacher"))
+        {
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-page="/TeacherDashboard">
+                    Teacher Dashboard
+                </a>
+            </li>
+        }
+        else if (User.IsInRole("Student"))
+        {
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-page="/StudentDashboard">
+                    Student Dashboard
+                </a>
+            </li>
+        }
     }
     else
     {

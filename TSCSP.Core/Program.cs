@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using ContextCollector;
 using TSCSP.Core.Pages.Crud;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Npgsql;
 using TSCSP.Core.Data;
+using TSCSP.Core.Services;
 
 namespace TSCSP.Core
 {
@@ -16,30 +16,19 @@ namespace TSCSP.Core
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Configuration.AddEnvironmentVariables();
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
             builder.Services.AddDbContext<TSCSPCoreContext>(options => options.UseNpgsql(connectionString));
 
-            builder.Services.AddDefaultIdentity<ApplicationUser>(options => 
-                options.SignIn.RequireConfirmedAccount = true)
-                .AddRoles<IdentityRole>()
-                .AddEntityFrameworkStores<TSCSPCoreContext>();
+            //builder.Services.AddDefaultIdentity<ApplicationUser>(options => 
+            //    options.SignIn.RequireConfirmedAccount = true)
+            //    .AddRoles<IdentityRole>()
+            //    .AddEntityFrameworkStores<TSCSPCoreContext>();
+            builder = new SuperCoolSchoolAuth(builder).SuperCoolAuth().Result;
 
             builder.Services.AddRazorPages();
-
-            //builder.Services.AddDefaultIdentity<IdentityUser>()
-            //    .AddRoles<IdentityRole>();
-
-            //// contribution by steedAngus aka James Elledge
-            //builder.Services.ConfigureApplicationCookie(options =>
-            //{
-            //    options.Cookie.HttpOnly = true;
-            //    options.SlidingExpiration = true;
-            //    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-            //    options.LoginPath = "/Account/Login";
-            //    options.AccessDeniedPath = "/Account/AccessDenied";
-            //});
 
             var app = builder.Build();
 
