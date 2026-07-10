@@ -7,12 +7,13 @@ namespace TSCSP.Core
     public class Program
     {
         protected Program() { } // Prevents instantiation of the Program class
-        private static void Main(string[] args)
+
+        private static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            builder.Configuration.AddEnvironmentVariables();
+            // Add services to the container
+            //builder.Configuration.AddEnvironmentVariables();
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
@@ -28,7 +29,6 @@ namespace TSCSP.Core
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
@@ -37,9 +37,32 @@ namespace TSCSP.Core
             app.UseAuthorization();
 
             app.MapStaticAssets();
-            
             app.MapRazorPages();
-            
+
+            // ROLE CREATION + TEST USER ASSIGNMENT
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+                string[] roles = { "Admin", "Teacher", "Student" };
+
+                foreach (var role in roles)
+                {
+                    if (!await roleManager.RoleExistsAsync(role))
+                    {
+                        await roleManager.CreateAsync(new IdentityRole(role));
+                    }
+                }
+
+                // Assign Admin role to test user
+                var testUser = await userManager.FindByEmailAsync("admin@test.com");
+                if (testUser != null)
+                {
+                    await userManager.AddToRoleAsync(testUser, "Admin");
+                }
+            }
+
             if (!app.Environment.IsDevelopment())
             {
                 Console.WriteLine("Files in /app:");

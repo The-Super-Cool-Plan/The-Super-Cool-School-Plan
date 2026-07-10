@@ -4,4 +4,4 @@ services:
     build:
       context: .
       dockerfile: TSCSP.Core/Dockerfile
-    env_file: ~/source/shhhh/.env
+    env_file: /TSCSP.Core/Properties/.env
