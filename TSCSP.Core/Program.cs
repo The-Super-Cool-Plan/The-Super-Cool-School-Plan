@@ -16,8 +16,8 @@ namespace TSCSP.Core
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            builder.Configuration.AddEnvironmentVariables();
+            // Add services to the container
+            //builder.Configuration.AddEnvironmentVariables();
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
