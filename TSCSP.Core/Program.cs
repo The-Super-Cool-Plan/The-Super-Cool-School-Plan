@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 using TSCSP.Core.Data;
 using TSCSP.Core.Services;
 
@@ -12,8 +14,6 @@ namespace TSCSP.Core
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container
-            //builder.Configuration.AddEnvironmentVariables();
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
@@ -45,9 +45,11 @@ namespace TSCSP.Core
                 var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
                 var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
-                string[] roles = { "Admin", "Teacher", "Student" };
+                // Define allowed roles
+                var validRoles = new[] { "Admin", "Teacher", "Student" };
 
-                foreach (var role in roles)
+                // Ensure roles exist
+                foreach (var role in validRoles)
                 {
                     if (!await roleManager.RoleExistsAsync(role))
                     {
@@ -55,24 +57,44 @@ namespace TSCSP.Core
                     }
                 }
 
-                // Assign Admin role to test user
-                var testUser = await userManager.FindByEmailAsync("admin@test.com");
-                if (testUser != null)
+                // Regex: extract the first domain segment after @
+                var regex = new Regex(@"^[^@]+@(?<role>[a-zA-Z]+)\.", RegexOptions.Compiled);
+
+                // Query ALL users
+                var users = await userManager.Users.ToListAsync();
+
+                foreach (var user in users)
                 {
-                    await userManager.AddToRoleAsync(testUser, "Admin");
+                    if (string.IsNullOrWhiteSpace(user.Email))
+                        continue;
+
+                    var match = regex.Match(user.Email);
+
+                    if (!match.Success)
+                        continue;
+
+                    var extracted = match.Groups["role"].Value.ToLowerInvariant();
+
+                    // Map extracted domain segment → Identity role
+                    var roleMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        { "admin", "Admin" },
+                        { "teacher", "Teacher" },
+                        { "student", "Student" }
+                    };
+
+                    if (!roleMap.TryGetValue(extracted, out var identityRole))
+                        continue;
+
+                    // Assign role if not already assigned
+                    if (!await userManager.IsInRoleAsync(user, identityRole))
+                    {
+                        await userManager.AddToRoleAsync(user, identityRole);
+                    }
                 }
             }
 
-            if (!app.Environment.IsDevelopment())
-            {
-                Console.WriteLine("Files in /app:");
-                foreach (var file in Directory.GetFiles("/app", "*", SearchOption.AllDirectories))
-                {
-                    Console.WriteLine(file);
-                }
-            }
-
-            app.Run();
+            await app.RunAsync();
         }
     }
 }

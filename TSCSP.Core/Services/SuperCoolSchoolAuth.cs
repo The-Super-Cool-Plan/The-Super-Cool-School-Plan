@@ -9,6 +9,10 @@ namespace TSCSP.Core.Services
     {
         public static WebApplicationBuilder SuperCoolAuth(WebApplicationBuilder builder)
         {
+            //DbBased Persistent Data Protection Keys
+            builder.Services.AddDataProtection()
+                .PersistKeysToDbContext<TSCSPCoreContext>();
+
             // Identity
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
@@ -28,8 +32,8 @@ namespace TSCSP.Core.Services
             })
                 .AddEntityFrameworkStores<TSCSPCoreContext>()
                 .AddDefaultTokenProviders();
-            builder.Services.AddDataProtection()
-                .PersistKeysToDbContext<TSCSPCoreContext>();
+
+
             builder.Services.AddTransient<IEmailSender, TscspEmailSender>();
 
             //Cookie settings
@@ -39,8 +43,8 @@ namespace TSCSP.Core.Services
                options.Cookie.HttpOnly = true;
                options.SlidingExpiration = true;
                options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-               options.LoginPath = "/Areas/Identity/Pages/Account/Login";
-               options.AccessDeniedPath = "/Areas/Identity/Pages/Account/AccessDenied";
+               options.LoginPath = "/Identity/Account/Login";
+               options.AccessDeniedPath = "/Identity/Account/AccessDenied";
            });
             return builder;
         }
