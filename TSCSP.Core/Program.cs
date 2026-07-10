@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using ContextCollector;
 using TSCSP.Core.Pages.Crud;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Npgsql;
 using TSCSP.Core.Data;
+using TSCSP.Core.Services;
 
 namespace TSCSP.Core
 {
@@ -16,28 +16,17 @@ namespace TSCSP.Core
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
+            // Add services to the container.
+            builder.Configuration.AddEnvironmentVariables();
+            //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
             // Database context
             builder.Services.AddDbContext<TSCSPCoreContext>(options =>
                 options.UseNpgsql(connectionString));
-
-            // Identity configuration
-            builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
-                options.SignIn.RequireConfirmedAccount = true)
-                .AddRoles<IdentityRole>()
-                .AddEntityFrameworkStores<TSCSPCoreContext>();
-
-            // Cookie authentication for login/logout
-            builder.Services.ConfigureApplicationCookie(options =>
-            {
-                options.Cookie.HttpOnly = true;
-                options.SlidingExpiration = true;
-                options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-                options.LoginPath = "/Account/Login";          // login page route
-                options.AccessDeniedPath = "/Account/AccessDenied";
-            });
+            
+            // Identity options
+            builder = new SuperCoolSchoolAuth(builder).SuperCoolAuth().Result;
 
             builder.Services.AddRazorPages();
 

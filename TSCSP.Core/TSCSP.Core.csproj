@@ -10,10 +10,14 @@
     <DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="AccountController\IdentityManager.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="AccountController\IdentityManager.cs" />
+    <Compile Remove="AccountController\**" />
+    <Compile Remove="Account\**" />
+    <Content Remove="AccountController\**" />
+    <Content Remove="Account\**" />
+    <EmbeddedResource Remove="AccountController\**" />
+    <EmbeddedResource Remove="Account\**" />
+    <None Remove="AccountController\**" />
+    <None Remove="Account\**" />
   </ItemGroup>
 
   <!--<Target Name="SyncSolutionProjects" BeforeTargets="BeforeBuild">
