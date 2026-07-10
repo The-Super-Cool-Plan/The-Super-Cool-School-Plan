@@ -1,12 +1,13 @@
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using TSCSP.Core.Data;
 
 namespace TSCSP.Core.Services
 {
-    public class SuperCoolSchoolAuth(WebApplicationBuilder builder)
+    public static class SuperCoolSchoolAuth
     {
-        public async Task<WebApplicationBuilder> SuperCoolAuth()
+        public static WebApplicationBuilder SuperCoolAuth(WebApplicationBuilder builder)
         {
             // Identity
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -27,17 +28,20 @@ namespace TSCSP.Core.Services
             })
                 .AddEntityFrameworkStores<TSCSPCoreContext>()
                 .AddDefaultTokenProviders();
+            builder.Services.AddDataProtection()
+                .PersistKeysToDbContext<TSCSPCoreContext>();
             builder.Services.AddTransient<IEmailSender, TscspEmailSender>();
 
-            // Cookie settings
-            //builder.Services.ConfigureApplicationCookie(options =>
-            //{
-            //    options.Cookie.HttpOnly = true;
-            //    options.SlidingExpiration = true;
-            //    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-            //    options.LoginPath = "/Account/Login";
-            //    options.AccessDeniedPath = "/Account/AccessDenied";
-            //});
+            //Cookie settings
+
+           builder.Services.ConfigureApplicationCookie(options =>
+           {
+               options.Cookie.HttpOnly = true;
+               options.SlidingExpiration = true;
+               options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+               options.LoginPath = "/Areas/Identity/Pages/Account/Login";
+               options.AccessDeniedPath = "/Areas/Identity/Pages/Account/AccessDenied";
+           });
             return builder;
         }
         

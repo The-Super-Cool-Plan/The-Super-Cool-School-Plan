@@ -1,8 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using TSCSP.Core.Pages.Crud;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Npgsql;
 using TSCSP.Core.Data;
 using TSCSP.Core.Services;
 
@@ -21,12 +17,8 @@ namespace TSCSP.Core
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
             builder.Services.AddDbContext<TSCSPCoreContext>(options => options.UseNpgsql(connectionString));
-
-            //builder.Services.AddDefaultIdentity<ApplicationUser>(options => 
-            //    options.SignIn.RequireConfirmedAccount = true)
-            //    .AddRoles<IdentityRole>()
-            //    .AddEntityFrameworkStores<TSCSPCoreContext>();
-            builder = new SuperCoolSchoolAuth(builder).SuperCoolAuth().Result;
+            
+            builder = SuperCoolSchoolAuth.SuperCoolAuth(builder);
 
             builder.Services.AddRazorPages();
 
@@ -47,7 +39,7 @@ namespace TSCSP.Core
             app.MapStaticAssets();
             
             app.MapRazorPages();
-            // TODO app.MapGet("/crud/{entity}", CrudRouter.Handle);
+            
             if (!app.Environment.IsDevelopment())
             {
                 Console.WriteLine("Files in /app:");
