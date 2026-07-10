@@ -1,0 +1,48 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using TSCSP.Core.Data;
+
+namespace TSCSP.Core.Services
+{
+    public class SuperCoolSchoolAuth(WebApplicationBuilder builder)
+    {
+        public async Task<WebApplicationBuilder> SuperCoolAuth()
+        {
+            // Identity
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                // Password policy
+                options.Password.RequiredLength = 12;
+                options.Password.RequireDigit = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireNonAlphanumeric = true;
+
+                // Lockout
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
+
+                // User
+                options.User.RequireUniqueEmail = true;
+            })
+                .AddEntityFrameworkStores<TSCSPCoreContext>()
+                .AddDefaultTokenProviders();
+            builder.Services.AddTransient<IEmailSender, TscspEmailSender>();
+
+            // Cookie settings
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.Cookie.HttpOnly = true;
+                options.SlidingExpiration = true;
+                options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/AccessDenied";
+            });
+            return builder;
+        }
+        
+    }
+    
+}
+
+

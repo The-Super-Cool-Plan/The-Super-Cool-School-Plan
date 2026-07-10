@@ -3,16 +3,16 @@ using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 using TSCSP.Core.Data;
 
-namespace ContextCollector.Services
+namespace TSCSP.Core.Services
 {
-    public class CollectionDbContextDesignTimeFactory : IDesignTimeDbContextFactory<TSCSPCoreContext>
+    public class TSCSPCoreContextDesignTimeFactory : IDesignTimeDbContextFactory<TSCSPCoreContext>
     {
         public TSCSPCoreContext CreateDbContext(string[] args)
         {
             // Load configuration manually because this is design-time
             var config = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.Development.json", optional: true)
+                .AddJsonFile("appsettings.json", optional: true)
                 .AddEnvironmentVariables()
                 .Build();
             var optionsBuilder = new DbContextOptionsBuilder<TSCSPCoreContext>();
