@@ -12,7 +12,7 @@ namespace TSCSP.Core
     {
         protected Program() { } // Prevents instantiation of the Program class
 
-        private static void Main(string[] args)
+        private static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -56,6 +56,30 @@ namespace TSCSP.Core
 
             app.MapStaticAssets();
             app.MapRazorPages();
+
+            // ROLE CREATION + TEST USER ASSIGNMENT
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+                string[] roles = { "Admin", "Teacher", "Student" };
+
+                foreach (var role in roles)
+                {
+                    if (!await roleManager.RoleExistsAsync(role))
+                    {
+                        await roleManager.CreateAsync(new IdentityRole(role));
+                    }
+                }
+
+                // Assign Admin role to test user
+                var testUser = await userManager.FindByEmailAsync("admin@test.com");
+                if (testUser != null)
+                {
+                    await userManager.AddToRoleAsync(testUser, "Admin");
+                }
+            }
 
             if (!app.Environment.IsDevelopment())
             {
