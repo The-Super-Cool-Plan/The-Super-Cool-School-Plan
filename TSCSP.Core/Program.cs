@@ -1,8 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using TSCSP.Core.Pages.Crud;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Npgsql;
 using TSCSP.Core.Data;
 using TSCSP.Core.Services;
 
@@ -20,13 +16,10 @@ namespace TSCSP.Core
             //builder.Configuration.AddEnvironmentVariables();
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
-            // Database context
-            builder.Services.AddDbContext<TSCSPCoreContext>(options =>
-                options.UseNpgsql(connectionString));
+            // Add services to the container.
+            builder.Services.AddDbContext<TSCSPCoreContext>(options => options.UseNpgsql(connectionString));
             
-            // Identity options
-            builder = new SuperCoolSchoolAuth(builder).SuperCoolAuth().Result;
+            builder = SuperCoolSchoolAuth.SuperCoolAuth(builder);
 
             builder.Services.AddRazorPages();
 
