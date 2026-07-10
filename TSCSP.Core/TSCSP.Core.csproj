@@ -19,6 +19,9 @@
     <None Remove="AccountController\**" />
     <None Remove="Account\**" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Services\CollectionDbContextDesignTimeFactory.cs" />
+  </ItemGroup>
 
   <!--<Target Name="SyncSolutionProjects" BeforeTargets="BeforeBuild">
     --><!--Windows: run PowerShell--><!--
