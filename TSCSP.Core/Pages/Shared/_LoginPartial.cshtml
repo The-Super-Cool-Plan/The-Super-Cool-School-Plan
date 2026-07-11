@@ -32,6 +32,24 @@
                 </a>
             </li>
         }
+        else if (User.IsInRole("Admin"))
+        {
+            <li class="nav-item">
+                <a class="nav-link text-bg-danger" asp-area="" asp-page="/AdminDashboard">
+                    Admin Dash
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-page="/TeacherDashboard">
+                    Teacher Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-page="/StudentDashboard">
+                    Student Dashboard
+                </a>
+            </li>
+        }
     }
     else
     {

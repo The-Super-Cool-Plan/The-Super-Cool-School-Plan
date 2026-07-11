@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using The_Super_Cool_School_Plan.Server.Models;
+using TSCSP.Core.Models;
 
 namespace The_Super_Cool_School_Plan.Server.Controllers
 {
