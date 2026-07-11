@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace MiguelStandaloneClassroom.Models;
+namespace TSCSP.Core.Models;
 
 public class StudentCR
 {

@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using MiguelStandaloneClassroom.Data;
-using MiguelStandaloneClassroom.Models;
+using TSCSP.Core.Data;
+using TSCSP.Core.Models;
 
-namespace MiguelStandaloneClassroom.Pages.Teachers;
+namespace TSCSP.Core.Pages.Teachers;
 
 public class StudentSearchModel : PageModel
 {
-    private readonly SchoolContext _context;
+    private readonly TSCSPCoreContext _context;
 
-    public StudentSearchModel(SchoolContext context)
+    public StudentSearchModel(TSCSPCoreContext context)
     {
         _context = context;
     }
@@ -28,7 +28,7 @@ public class StudentSearchModel : PageModel
             return;
         }
 
-        Students = await _context.Students
+        Students = await _context.StudentsCR
             .Where(s => s.FullName.Contains(searchString) || s.SchoolId.Contains(searchString))
             .OrderBy(s => s.FullName)
             .ToListAsync();

@@ -1,16 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using MiguelStandaloneClassroom.Data;
-using MiguelStandaloneClassroom.Models;
+using TSCSP.Core.Data;
+using TSCSP.Core.Models;
 
-namespace MiguelStandaloneClassroom.Pages.Students;
+namespace TSCSP.Core.Pages.Students;
 
 public class ScheduleModel : PageModel
 {
-    private readonly SchoolContext _context;
+    private readonly TSCSPCoreContext _context;
 
-    public ScheduleModel(SchoolContext context)
+    public ScheduleModel(TSCSPCoreContext context)
     {
         _context = context;
     }
@@ -19,7 +19,7 @@ public class ScheduleModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        Student = await _context.Students
+        Student = await _context.StudentsCR
             .Include(s => s.Enrollments)
                 .ThenInclude(e => e.ClassSection)
                     .ThenInclude(c => c.Course)

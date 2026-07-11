@@ -1,4 +1,4 @@
-namespace MiguelStandaloneClassroom.Models;
+namespace TSCSP.Core.Models;
 
 public class Course
 {

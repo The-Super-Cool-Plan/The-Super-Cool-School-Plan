@@ -7,9 +7,9 @@ namespace TSCSP.Core.Pages.Students;
 
 public class IndexModel : PageModel
 {
-    private readonly SchoolContext _context;
+    private readonly TSCSPCoreContext _context;
 
-    public IndexModel(SchoolContext context)
+    public IndexModel(TSCSPCoreContext context)
     {
         _context = context;
     }
@@ -21,7 +21,7 @@ public class IndexModel : PageModel
     {
         SearchString = searchString;
 
-        var query = _context.Students.AsQueryable();
+        var query = _context.StudentsCR.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {

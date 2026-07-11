@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using MiguelStandaloneClassroom.Data;
-using MiguelStandaloneClassroom.Models;
+using TSCSP.Core.Data;
+using TSCSP.Core.Models;
 
-namespace MiguelStandaloneClassroom.Pages.Teachers;
+namespace TSCSP.Core.Pages.Teachers;
 
 public class IndexModel : PageModel
 {
-    private readonly SchoolContext _context;
+    private readonly TSCSPCoreContext _context;
 
-    public IndexModel(SchoolContext context)
+    public IndexModel(TSCSPCoreContext context)
     {
         _context = context;
     }
@@ -21,7 +21,7 @@ public class IndexModel : PageModel
     {
         SearchString = searchString;
 
-        var query = _context.Teachers.AsQueryable();
+        var query = _context.TeachersCR.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {
