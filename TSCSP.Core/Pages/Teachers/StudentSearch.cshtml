@@ -1,0 +1,38 @@
+@page
+@model MiguelStandaloneClassroom.Pages.Teachers.StudentSearchModel
+
+<h2>Teacher Student Search</h2>
+
+<form method="get">
+    <input type="hidden" asp-for="TeacherId" />
+    <label>Search by student name or school ID:</label>
+    <input asp-for="SearchString" />
+    <button type="submit">Search</button>
+</form>
+
+@if (Model.Students.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>School ID</th>
+                <th>Student Name</th>
+                <th>Schedule</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var student in Model.Students)
+        {
+            <tr>
+                <td>@student.SchoolId</td>
+                <td>@student.FullName</td>
+                <td><a asp-page="/Students/Schedule" asp-route-id="@student.Id">View Schedule</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else if (!string.IsNullOrWhiteSpace(Model.SearchString))
+{
+    <p>No student found.</p>
+}

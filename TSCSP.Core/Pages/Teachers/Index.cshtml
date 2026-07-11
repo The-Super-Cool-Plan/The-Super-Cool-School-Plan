@@ -1,0 +1,36 @@
+@page
+@model MiguelStandaloneClassroom.Pages.Teachers.IndexModel
+
+<h2>Teacher Portal</h2>
+
+<form method="get">
+    <label>Search Teacher Name:</label>
+    <input asp-for="SearchString" />
+    <button type="submit">Search</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Teacher</th>
+            <th>Subject</th>
+            <th>Lunch/Planning</th>
+            <th>Options</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var teacher in Model.Teachers)
+    {
+        <tr>
+            <td>@teacher.FullName</td>
+            <td>@teacher.SubjectArea</td>
+            <td>Period @teacher.PlanningPeriod</td>
+            <td>
+                <a asp-page="./Schedule" asp-route-id="@teacher.Id">Schedule</a> |
+                <a asp-page="./Roster" asp-route-id="@teacher.Id">Roster</a> |
+                <a asp-page="./StudentSearch" asp-route-teacherId="@teacher.Id">Search Students</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
