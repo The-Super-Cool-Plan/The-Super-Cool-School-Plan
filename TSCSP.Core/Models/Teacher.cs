@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace The_Super_Cool_School_Plan.Server.Models
+namespace TSCSP.Core.Models
 {
     public class Teacher
     {
