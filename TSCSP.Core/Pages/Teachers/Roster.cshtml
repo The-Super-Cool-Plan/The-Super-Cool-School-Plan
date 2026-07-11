@@ -1,0 +1,35 @@
+@page "{id:int}"
+@model TSCSP.Core.Pages.Teachers.RosterModel
+
+<h2>Teacher Rosters</h2>
+
+@if (Model.Teacher != null)
+{
+    <h3>@Model.Teacher.FullName</h3>
+
+    @foreach (var classSection in Model.Teacher.ClassSections.OrderBy(s => s.Period))
+    {
+        <div class="card">
+            <h4>Period @classSection.Period - @classSection.Course?.CourseName - @classSection.Classroom?.RoomLabel</h4>
+            <p>Enrollment: @classSection.Enrollments.Count / 20</p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>School ID</th>
+                        <th>Student Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var enrollment in classSection.Enrollments.OrderBy(e => e.Student!.FullName))
+                {
+                    <tr>
+                        <td>@enrollment.Student?.SchoolId</td>
+                        <td>@enrollment.Student?.FullName</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+}

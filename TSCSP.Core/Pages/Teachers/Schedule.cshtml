@@ -1,0 +1,47 @@
+@page "{id:int}"
+@model TSCSP.Core.Pages.Teachers.ScheduleModel
+
+<h2>Teacher Schedule</h2>
+
+@if (Model.Teacher != null)
+{
+    <div class="card">
+        <h3>@Model.Teacher.FullName</h3>
+        <p>Subject Area: @Model.Teacher.SubjectArea</p>
+        <p>Lunch/Planning Period: Period @Model.Teacher.PlanningPeriod</p>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Period</th>
+                <th>Course</th>
+                <th>Room</th>
+                <th>Students</th>
+            </tr>
+        </thead>
+        <tbody>
+        @for (int period = 1; period <= 8; period++)
+        {
+            var classSection = Model.Teacher.ClassSections.FirstOrDefault(s => s.Period == period);
+            <tr>
+                <td>Period @period</td>
+                @if (Model.Teacher.PlanningPeriod == period)
+                {
+                    <td colspan="3">Lunch/Planning Period</td>
+                }
+                else if (classSection != null)
+                {
+                    <td>@classSection.Course?.CourseName</td>
+                    <td>@classSection.Classroom?.RoomLabel</td>
+                    <td>@classSection.Enrollments.Count / 20</td>
+                }
+                else
+                {
+                    <td colspan="3">No class assigned</td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+}

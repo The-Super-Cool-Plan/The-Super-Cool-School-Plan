@@ -1,0 +1,30 @@
+@page
+@model TSCSP.Core.Pages.Students.IndexModel
+
+<h2>Student Portal</h2>
+
+<form method="get">
+    <label>Search student name or school ID:</label>
+    <input asp-for="SearchString" />
+    <button type="submit">Search</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>School ID</th>
+            <th>Student Name</th>
+            <th>Schedule</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var student in Model.Students)
+    {
+        <tr>
+            <td>@student.SchoolId</td>
+            <td>@student.FullName</td>
+            <td><a asp-page="./Schedule" asp-route-id="@student.Id">View Schedule</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

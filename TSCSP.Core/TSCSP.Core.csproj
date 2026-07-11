@@ -59,6 +59,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Migrations\" />
+    <Folder Include="Models\Identity\" />
   </ItemGroup>
   <!--<ItemGroup>
     <ProjectReference Include="..\ContextCollector\ContextCollector.csproj" />
