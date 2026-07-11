@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
@@ -65,6 +66,10 @@ namespace TSCSP.Core
                 }
 
                 // Regex: extract the first domain segment after @
+                // so to assign a user the teacher role register as *@teacher.*
+                // complete the registration then restart the app.
+                // We should look at setting up GitLab as our External login source
+                // then we can use the API to assign roles to teams
                 var regex = new Regex(@"^[^@]+@(?<role>[a-zA-Z]+)\.", RegexOptions.Compiled);
 
                 // Query ALL users

@@ -9,7 +9,6 @@ namespace TSCSP.Core.Data
     public class TSCSPCoreContext(DbContextOptions<TSCSPCoreContext> options) : IdentityDbContext<TSCSP.Core.Data.ApplicationUser>(options), IDataProtectionKeyContext
     {
         public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
-
         public DbSet<TheOtherTest> TheOtherTestModels { get; set; }
         public DbSet<StudentCR> StudentsCR => Set<StudentCR>();
         public DbSet<TeacherCR> TeachersCR => Set<TeacherCR>();
@@ -17,6 +16,10 @@ namespace TSCSP.Core.Data
         public DbSet<Course> Courses => Set<Course>();
         public DbSet<ClassSection> ClassSections => Set<ClassSection>();
         public DbSet<Enrollment> Enrollments => Set<Enrollment>();
+        public DbSet<Student> StudentModels { get; set; }
+        public DbSet<StudentPerformance> StudentPerformanceModels { get; set; }
+        public DbSet<Teacher> TeachersModels { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
