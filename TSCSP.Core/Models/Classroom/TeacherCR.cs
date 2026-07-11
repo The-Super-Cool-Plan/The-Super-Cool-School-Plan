@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TSCSP.Core.Models;
+namespace TSCSP.Core.Models.Classroom;
 
 public class TeacherCR
 {
@@ -17,5 +17,5 @@ public class TeacherCR
     [Display(Name = "Lunch/Planning Period")]
     public int PlanningPeriod { get; set; }
 
-    public ICollection<ClassSection> ClassSections { get; set; } = new List<ClassSection>();
+    public ICollection<ClassSection> ClassSections { get; set; } = [];
 }

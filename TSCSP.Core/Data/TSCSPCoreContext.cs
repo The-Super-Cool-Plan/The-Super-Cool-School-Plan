@@ -3,10 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Models;
+using TSCSP.Core.Models.Classroom;
 
 namespace TSCSP.Core.Data
 {
-    public class TSCSPCoreContext(DbContextOptions<TSCSPCoreContext> options) : IdentityDbContext<TSCSP.Core.Data.ApplicationUser>(options), IDataProtectionKeyContext
+    public class TscspCoreContext(DbContextOptions<TscspCoreContext> options) : IdentityDbContext<TSCSP.Core.Data.ApplicationUser>(options), IDataProtectionKeyContext
     {
         public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
         public DbSet<TheOtherTest> TheOtherTestModels { get; set; }
@@ -21,48 +22,48 @@ namespace TSCSP.Core.Data
         public DbSet<Teacher> TeachersModels { get; set; }
 
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder builder)
         {
-            base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(builder);
 
             // Ignore all passkey-related entities (your Identity version does not support them)
-            modelBuilder.Ignore<IdentityUserPasskey<string>>();
-            modelBuilder.Ignore<IdentityPasskeyData>();
+            builder.Ignore<IdentityUserPasskey<string>>();
+            builder.Ignore<IdentityPasskeyData>();
 
 
-            modelBuilder.Entity<StudentCR>()
+            builder.Entity<StudentCR>()
                 .ToTable("Student")
                 .HasKey(s => s.Id);
 
-            modelBuilder.Entity<TeacherCR>()
+            builder.Entity<TeacherCR>()
                 .ToTable("Teacher")
                 .HasKey(t => t.Id);
 
-            modelBuilder.Entity<Classroom>()
+            builder.Entity<Classroom>()
                 .ToTable("Classroom")
                 .HasKey(c => c.ClassroomId);
 
-            modelBuilder.Entity<Course>()
+            builder.Entity<Course>()
                 .ToTable("Course")
                 .HasKey(c => c.CourseId);
 
-            modelBuilder.Entity<ClassSection>()
+            builder.Entity<ClassSection>()
                 .ToTable("ClassSection")
                 .HasKey(c => c.ClassSectionId);
 
-            modelBuilder.Entity<Enrollment>()
+            builder.Entity<Enrollment>()
                 .ToTable("Enrollment")
                 .HasKey(e => e.EnrollmentId);
 
-            modelBuilder.Entity<Enrollment>()
+            builder.Entity<Enrollment>()
                 .HasIndex(e => new { e.StudentId, e.ClassSectionId })
                 .IsUnique();
 
-            modelBuilder.Entity<ClassSection>()
+            builder.Entity<ClassSection>()
                 .HasIndex(c => new { c.TeacherId, c.Period })
                 .IsUnique();
 
-            modelBuilder.Entity<ClassSection>()
+            builder.Entity<ClassSection>()
                 .HasIndex(c => new { c.ClassroomId, c.Period })
                 .IsUnique();
         }

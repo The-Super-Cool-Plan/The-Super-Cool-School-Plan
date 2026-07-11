@@ -1,4 +1,4 @@
-namespace TSCSP.Core.Models;
+namespace TSCSP.Core.Models.Classroom;
 
 public class Classroom
 {
@@ -6,5 +6,5 @@ public class Classroom
 
     public string RoomLabel { get; set; } = string.Empty;
 
-    public ICollection<ClassSection> ClassSections { get; set; } = new List<ClassSection>();
+    public ICollection<ClassSection> ClassSections { get; set; } = [];
 }

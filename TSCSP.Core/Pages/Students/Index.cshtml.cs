@@ -1,27 +1,20 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Data;
-using TSCSP.Core.Models;
+using TSCSP.Core.Models.Classroom;
 
 namespace TSCSP.Core.Pages.Students;
 
-public class IndexModel : PageModel
+public class IndexModel(TscspCoreContext context) : PageModel
 {
-    private readonly TSCSPCoreContext _context;
-
-    public IndexModel(TSCSPCoreContext context)
-    {
-        _context = context;
-    }
-
     public string? SearchString { get; set; }
-    public IList<StudentCR> Students { get; set; } = new List<StudentCR>();
+    public IList<StudentCR> Students { get; set; } = [];
 
     public async Task OnGetAsync(string? searchString)
     {
         SearchString = searchString;
 
-        var query = _context.StudentsCR.AsQueryable();
+        var query = context.StudentsCR.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {

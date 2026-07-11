@@ -1,24 +1,14 @@
-﻿namespace StudentManagementSystem
+﻿namespace TSCSP.Core.Controllers
 {
-    class Student
+    class Student(int studentId, string fullName, string email,
+                   string phoneNumber, string enrollmentStatus, string program)
     {
-        public int StudentId { get; set; }
-        public string FullName { get; set; }
-        public string Email { get; set; }
-        public string PhoneNumber { get; set; }
-        public string EnrollmentStatus { get; set; }
-        public string Program { get; set; }
-
-        public Student(int studentId, string fullName, string email,
-                       string phoneNumber, string enrollmentStatus, string program)
-        {
-            StudentId = studentId;
-            FullName = fullName;
-            Email = email;
-            PhoneNumber = phoneNumber;
-            EnrollmentStatus = enrollmentStatus;
-            Program = program;
-        }
+        public int StudentId { get; set; } = studentId;
+        public string FullName { get; set; } = fullName;
+        public string Email { get; set; } = email;
+        public string PhoneNumber { get; set; } = phoneNumber;
+        public string EnrollmentStatus { get; set; } = enrollmentStatus;
+        public string Program { get; set; } = program;
 
         public void DisplayProfile()
         {
@@ -35,7 +25,7 @@
 
     class StudentManager
     {
-        private readonly List<Student> students = new List<Student>();
+        private readonly List<Student> students = [];
 
         public void AddStudent(Student student)
         {
@@ -57,11 +47,11 @@
             }
         }
 
-        public Student FindStudentById(int id) => students.Find(s => s.StudentId == id);
+        public Student? FindStudentById(int id) => students.Find(s => s.StudentId == id);
 
         public void UpdateContactInfo(int id, string newEmail, string newPhone)
         {
-            Student student = FindStudentById(id);
+            Student? student = FindStudentById(id);
 
             if (student != null)
             {
@@ -77,7 +67,7 @@
 
         public void UpdateEnrollmentStatus(int id, string newStatus)
         {
-            Student student = FindStudentById(id);
+            Student? student = FindStudentById(id);
 
             if (student != null)
             {
@@ -92,7 +82,7 @@
 
         public void DeleteStudent(int id)
         {
-            Student student = FindStudentById(id);
+            Student? student = FindStudentById(id);
 
             if (student != null)
             {

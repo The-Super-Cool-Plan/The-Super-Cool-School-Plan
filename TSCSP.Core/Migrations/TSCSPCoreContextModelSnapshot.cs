@@ -10,7 +10,7 @@ using TSCSP.Core.Data;
 
 namespace TSCSP.Core.Migrations
 {
-    [DbContext(typeof(TSCSPCoreContext))]
+    [DbContext(typeof(TscspCoreContext))]
     partial class TSCSPCoreContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

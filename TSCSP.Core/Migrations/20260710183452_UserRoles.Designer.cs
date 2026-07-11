@@ -11,7 +11,7 @@ using TSCSP.Core.Data;
 
 namespace TSCSP.Core.Migrations
 {
-    [DbContext(typeof(TSCSPCoreContext))]
+    [DbContext(typeof(TscspCoreContext))]
     [Migration("20260710183452_UserRoles")]
     partial class UserRoles
     {

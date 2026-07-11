@@ -6,7 +6,7 @@ using TSCSP.Core.Data;
 namespace TSCSP.Core.Pages
 {
     [Authorize(Roles = "Admin")]
-    public class AdminDashboardModel(TSCSPCoreContext context) : PageModel
+    public class AdminDashboardModel(TscspCoreContext context) : PageModel
     {
 
         public async Task OnGetAsync()

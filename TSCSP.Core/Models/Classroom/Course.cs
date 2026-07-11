@@ -1,4 +1,4 @@
-namespace TSCSP.Core.Models;
+namespace TSCSP.Core.Models.Classroom;
 
 public class Course
 {

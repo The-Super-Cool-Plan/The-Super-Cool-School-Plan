@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TSCSP.Core.Models;
+namespace TSCSP.Core.Models.Classroom;
 
 public class ClassSection
 {

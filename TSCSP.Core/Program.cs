@@ -19,7 +19,7 @@ namespace TSCSP.Core
             //Read the configuration from appsettings.json, appsettings.Development.json, and environment variables
             string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             // Add services to the container.
-            builder.Services.AddDbContext<TSCSPCoreContext>(options => options.UseNpgsql(connectionString));
+            builder.Services.AddDbContext<TscspCoreContext>(options => options.UseNpgsql(connectionString));
             
             builder = SuperCoolSchoolAuth.SuperCoolAuth(builder);
 
@@ -29,7 +29,7 @@ namespace TSCSP.Core
 
             using (var scope = app.Services.CreateScope())
             {
-                var context = scope.ServiceProvider.GetRequiredService<TSCSPCoreContext>();
+                var context = scope.ServiceProvider.GetRequiredService<TscspCoreContext>();
                 DbInitializer.Initialize(context);
             }
 

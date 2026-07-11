@@ -11,7 +11,7 @@ namespace TSCSP.Core.Services
         {
             //DbBased Persistent Data Protection Keys
             builder.Services.AddDataProtection()
-                .PersistKeysToDbContext<TSCSPCoreContext>();
+                .PersistKeysToDbContext<TscspCoreContext>();
 
             // Identity
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -30,7 +30,7 @@ namespace TSCSP.Core.Services
                 // User
                 options.User.RequireUniqueEmail = true;
             })
-                .AddEntityFrameworkStores<TSCSPCoreContext>()
+                .AddEntityFrameworkStores<TscspCoreContext>()
                 .AddDefaultTokenProviders();
 
 

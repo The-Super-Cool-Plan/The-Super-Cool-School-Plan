@@ -1,22 +1,15 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Data;
-using TSCSP.Core.Models;
+using TSCSP.Core.Models.Classroom;
 
 namespace TSCSP.Core.Pages.Teachers;
 
-public class StudentSearchModel : PageModel
+public class StudentSearchModel(TscspCoreContext context) : PageModel
 {
-    private readonly TSCSPCoreContext _context;
-
-    public StudentSearchModel(TSCSPCoreContext context)
-    {
-        _context = context;
-    }
-
     public int TeacherId { get; set; }
     public string? SearchString { get; set; }
-    public IList<StudentCR> Students { get; set; } = new List<StudentCR>();
+    public IList<StudentCR> Students { get; set; } = [];
 
     public async Task OnGetAsync(int teacherId, string? searchString)
     {
@@ -28,7 +21,7 @@ public class StudentSearchModel : PageModel
             return;
         }
 
-        Students = await _context.StudentsCR
+        Students = await context.StudentsCR
             .Where(s => s.FullName.Contains(searchString) || s.SchoolId.Contains(searchString))
             .OrderBy(s => s.FullName)
             .ToListAsync();

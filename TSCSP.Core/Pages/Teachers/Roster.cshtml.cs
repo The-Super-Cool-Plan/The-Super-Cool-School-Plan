@@ -2,24 +2,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Data;
-using TSCSP.Core.Models;
+using TSCSP.Core.Models.Classroom;
 
 namespace TSCSP.Core.Pages.Teachers;
 
-public class RosterModel : PageModel
+public class RosterModel(TscspCoreContext context) : PageModel
 {
-    private readonly TSCSPCoreContext _context;
-
-    public RosterModel(TSCSPCoreContext context)
-    {
-        _context = context;
-    }
-
     public TeacherCR? Teacher { get; set; }
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        Teacher = await _context.TeachersCR
+        Teacher = await context.TeachersCR
             .Include(t => t.ClassSections)
                 .ThenInclude(s => s.Course)
             .Include(t => t.ClassSections)
