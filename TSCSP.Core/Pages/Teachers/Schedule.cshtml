@@ -21,7 +21,7 @@
             </tr>
         </thead>
         <tbody>
-        @for (int period = 1; period <= 8; period++)
+        @* @for (int period = 1; period <= 8; period++)
         {
             var classSection = Model.Teacher.ClassSections.FirstOrDefault(s => s.Period == period);
             <tr>
@@ -41,7 +41,7 @@
                     <td colspan="3">No class assigned</td>
                 }
             </tr>
-        }
+        } *@
         </tbody>
     </table>
 }

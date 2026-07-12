@@ -27,11 +27,11 @@ namespace TSCSP.Core
 
             var app = builder.Build();
 
-            using (var scope = app.Services.CreateScope())
-            {
-                var context = scope.ServiceProvider.GetRequiredService<TSCSPCoreContext>();
-                DbInitializer.Initialize(context);
-            }
+            //using (var scope = app.Services.CreateScope())
+            //{
+            //    var context = scope.ServiceProvider.GetRequiredService<TSCSPCoreContext>();
+            //    DbInitializer.Initialize(context);
+            //}
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

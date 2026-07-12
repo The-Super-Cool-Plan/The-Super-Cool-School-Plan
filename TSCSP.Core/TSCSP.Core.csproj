@@ -12,12 +12,16 @@
   <ItemGroup>
     <Compile Remove="AccountController\**" />
     <Compile Remove="Account\**" />
+    <Compile Remove="Models\Classroom\**" />
     <Content Remove="AccountController\**" />
     <Content Remove="Account\**" />
+    <Content Remove="Models\Classroom\**" />
     <EmbeddedResource Remove="AccountController\**" />
     <EmbeddedResource Remove="Account\**" />
+    <EmbeddedResource Remove="Models\Classroom\**" />
     <None Remove="AccountController\**" />
     <None Remove="Account\**" />
+    <None Remove="Models\Classroom\**" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Services\CollectionDbContextDesignTimeFactory.cs" />
@@ -60,6 +64,7 @@
   <ItemGroup>
     <Folder Include="Migrations\" />
     <Folder Include="Models\Identity\" />
+    <Folder Include="Pages\Crud\" />
   </ItemGroup>
   <!--<ItemGroup>
     <ProjectReference Include="..\ContextCollector\ContextCollector.csproj" />

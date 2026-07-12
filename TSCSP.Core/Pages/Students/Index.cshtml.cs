@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Data;
-using TSCSP.Core.Models;
+using TSCSP.Core.Models.Profiles;
 
 namespace TSCSP.Core.Pages.Students;
 
@@ -21,7 +21,7 @@ public class IndexModel : PageModel
     {
         SearchString = searchString;
 
-        var query = _context.StudentsCR.AsQueryable();
+        var query = _context.Students.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {

@@ -1,0 +1,42 @@
+@page
+@model TSCSP.Core.Pages.StudentCRPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Student Roster</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StudentCR[0].SchoolId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StudentCR[0].FullName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.StudentCR) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SchoolId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FullName)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

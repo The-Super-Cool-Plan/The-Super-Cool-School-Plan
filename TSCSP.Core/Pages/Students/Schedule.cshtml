@@ -20,7 +20,7 @@
             </tr>
         </thead>
         <tbody>
-        @foreach (var enrollment in Model.Student.Enrollments.OrderBy(e => e.ClassSection?.Period))
+        @* @foreach (var enrollment in Model.Student.Enrollments.OrderBy(e => e.ClassSection?.Period))
         {
             <tr>
                 <td>Period @enrollment.ClassSection?.Period</td>
@@ -28,7 +28,7 @@
                 <td>@enrollment.ClassSection?.Teacher?.FullName</td>
                 <td>@enrollment.ClassSection?.Classroom?.RoomLabel</td>
             </tr>
-        }
+        } *@
         </tbody>
     </table>
 }

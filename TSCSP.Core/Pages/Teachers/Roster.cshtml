@@ -7,7 +7,7 @@
 {
     <h3>@Model.Teacher.FullName</h3>
 
-    @foreach (var classSection in Model.Teacher.ClassSections.OrderBy(s => s.Period))
+    @* @foreach (var classSection in Model.Teacher.ClassSections.OrderBy(s => s.Period))
     {
         <div class="card">
             <h4>Period @classSection.Period - @classSection.Course?.CourseName - @classSection.Classroom?.RoomLabel</h4>
@@ -31,5 +31,5 @@
                 </tbody>
             </table>
         </div>
-    }
+    } *@
 }

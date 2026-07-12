@@ -1,0 +1,46 @@
+@page
+@model TSCSP.Core.Pages.TeacherCRPages.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>TeacherCR</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="TeacherCR.Id" />
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="TeacherCR.FullName" class="control-label"></label>
+                <input asp-for="TeacherCR.FullName" class="form-control" aria-required="true"/>
+                <span asp-validation-for="TeacherCR.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TeacherCR.SubjectArea" class="control-label"></label>
+                <input asp-for="TeacherCR.SubjectArea" class="form-control" />
+                <span asp-validation-for="TeacherCR.SubjectArea" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TeacherCR.PlanningPeriod" class="control-label"></label>
+                <input asp-for="TeacherCR.PlanningPeriod" class="form-control" />
+                <span asp-validation-for="TeacherCR.PlanningPeriod" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

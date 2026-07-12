@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Data;
-using TSCSP.Core.Models;
+using TSCSP.Core.Models.Profiles;
 
 namespace TSCSP.Core.Pages.Teachers;
 
@@ -28,7 +28,7 @@ public class StudentSearchModel : PageModel
             return;
         }
 
-        Students = await _context.StudentsCR
+        Students = await _context.Students
             .Where(s => s.FullName.Contains(searchString) || s.SchoolId.Contains(searchString))
             .OrderBy(s => s.FullName)
             .ToListAsync();
