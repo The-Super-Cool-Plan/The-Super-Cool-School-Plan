@@ -1,0 +1,72 @@
+@page
+@model TSCSP.Core.Pages.ClassSectionPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].Period)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].CourseId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].Course)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].TeacherId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].Teacher)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].ClassroomId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSection[0].Classroom)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.ClassSection) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Period)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CourseId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Course)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TeacherId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Teacher)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ClassroomId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Classroom)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.ClassSectionId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.ClassSectionId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.ClassSectionId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

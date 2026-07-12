@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TSCSP.Core.Models;
-//using TSCSP.Core.Models.Classroom;
+using TSCSP.Core.Models.Classroom;
 using TSCSP.Core.Models.Profiles;
 
 namespace TSCSP.Core.Data
@@ -14,9 +14,9 @@ namespace TSCSP.Core.Data
         public DbSet<TheOtherTest> TheOtherTestModels { get; set; }
         public DbSet<StudentCR> Students => Set<StudentCR>();
         public DbSet<TeacherCR> Teachers => Set<TeacherCR>();
-        //public DbSet<Classroom> Classrooms => Set<Classroom>();
-        //public DbSet<Course> Courses => Set<Course>();
-        //public DbSet<ClassSection> ClassSections => Set<ClassSection>();
+        public DbSet<Classroom> Classrooms => Set<Classroom>();
+        public DbSet<Course> Courses => Set<Course>();
+        public DbSet<ClassSection> ClassSections => Set<ClassSection>();
         //public DbSet<Enrollment> Enrollments => Set<Enrollment>();
         public DbSet<Student> StudentModels { get; set; }
         public DbSet<StudentPerformance> StudentPerformanceModels { get; set; }

@@ -1,0 +1,77 @@
+@page
+@model TSCSP.Core.Pages.ClassSectionPages.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ClassSection</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ClassSection.ClassSectionId" />
+            <div class="form-group">
+                <label asp-for="ClassSection.Period" class="control-label"></label>
+                <input asp-for="ClassSection.Period" class="form-control" />
+                <span asp-validation-for="ClassSection.Period" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSection.CourseId" class="control-label"></label>
+                <input asp-for="ClassSection.CourseId" class="form-control" />
+                <span asp-validation-for="ClassSection.CourseId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSection.Course" class="control-label"></label>
+                <input asp-for="ClassSection.Course" class="form-control" />
+                <span asp-validation-for="ClassSection.Course" class="text-danger"></span>
+                <select asp-for="ClassSection.CourseId"
+                        asp-items="ViewBag.CourseId"
+                        class="form-control">
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSection.TeacherId" class="control-label"></label>
+                <input asp-for="ClassSection.TeacherId" class="form-control" />
+                <span asp-validation-for="ClassSection.TeacherId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSection.Teacher" class="control-label"></label>
+                <input asp-for="ClassSection.Teacher" class="form-control" />
+                <span asp-validation-for="ClassSection.Teacher" class="text-danger"></span>
+                <select asp-for="ClassSection.TeacherId"
+                        asp-items="ViewBag.TeacherId"
+                        class="form-control">
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSection.ClassroomId" class="control-label"></label>
+                <input asp-for="ClassSection.ClassroomId" class="form-control" />
+                <span asp-validation-for="ClassSection.ClassroomId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSection.Classroom" class="control-label"></label>
+                <input asp-for="ClassSection.Classroom" class="form-control" />
+                <span asp-validation-for="ClassSection.Classroom" class="text-danger"></span>
+                <select asp-for="ClassSection.ClassroomId"
+                        asp-items="ViewBag.ClassroomId"
+                        class="form-control">
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

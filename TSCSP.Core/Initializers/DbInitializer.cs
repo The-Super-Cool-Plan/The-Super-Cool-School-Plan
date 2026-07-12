@@ -1,5 +1,5 @@
 using TSCSP.Core.Data;
-//using TSCSP.Core.Models.Classroom;
+using TSCSP.Core.Models.Classroom;
 using TSCSP.Core.Models.Profiles;
 
 namespace TSCSP.Core.Initializers;
@@ -22,29 +22,29 @@ public static class DbInitializer
 
         context.Teachers.AddRange(teachers);
 
-        //var rooms = new Classroom[]
-        //{
-        //    new Classroom { RoomLabel = "A101" },
-        //    new Classroom { RoomLabel = "A102" },
-        //    new Classroom { RoomLabel = "B201" },
-        //    new Classroom { RoomLabel = "Science Lab 1" },
-        //    new Classroom { RoomLabel = "Computer Lab" },
-        //    new Classroom { RoomLabel = "Gymnasium" }
-        //};
+        var rooms = new Classroom[]
+        {
+            new Classroom { RoomLabel = "A101" },
+            new Classroom { RoomLabel = "A102" },
+            new Classroom { RoomLabel = "B201" },
+            new Classroom { RoomLabel = "Science Lab 1" },
+            new Classroom { RoomLabel = "Computer Lab" },
+            new Classroom { RoomLabel = "Gymnasium" }
+        };
 
-        //context.Classrooms.AddRange(rooms);
+        context.Classrooms.AddRange(rooms);
 
-        //var courses = new Course[]
-        //{
-        //    new Course { CourseName = "Algebra I" },
-        //    new Course { CourseName = "English" },
-        //    new Course { CourseName = "Biology" },
-        //    new Course { CourseName = "U.S. History" },
-        //    new Course { CourseName = "Computer Science" },
-        //    new Course { CourseName = "Physical Education" }
-        //};
+        var courses = new Course[]
+        {
+            new Course { CourseName = "Algebra I" },
+            new Course { CourseName = "English" },
+            new Course { CourseName = "Biology" },
+            new Course { CourseName = "U.S. History" },
+            new Course { CourseName = "Computer Science" },
+            new Course { CourseName = "Physical Education" }
+        };
 
-        //context.Courses.AddRange(courses);
+        context.Courses.AddRange(courses);
         //context.SaveChanges();
 
         //var sections = new ClassSection[]

@@ -237,6 +237,71 @@ namespace TSCSP.Core.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("TSCSP.Core.Models.Classroom.ClassSection", b =>
+                {
+                    b.Property<int>("ClassSectionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ClassSectionId"));
+
+                    b.Property<int>("ClassroomId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Period")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TeacherId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ClassSectionId");
+
+                    b.HasIndex("ClassroomId");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.ToTable("ClassSections");
+                });
+
+            modelBuilder.Entity("TSCSP.Core.Models.Classroom.Classroom", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("RoomLabel")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Classrooms");
+                });
+
+            modelBuilder.Entity("TSCSP.Core.Models.Classroom.Courses", b =>
+                {
+                    b.Property<int>("CourseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("CourseId"));
+
+                    b.Property<string>("CourseName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("CourseId");
+
+                    b.ToTable("Courses");
+                });
+
             modelBuilder.Entity("TSCSP.Core.Models.Profiles.StudentCR", b =>
                 {
                     b.Property<int>("Id")
@@ -503,6 +568,48 @@ namespace TSCSP.Core.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("TSCSP.Core.Models.Classroom.ClassSection", b =>
+                {
+                    b.HasOne("TSCSP.Core.Models.Classroom.Classroom", "Classroom")
+                        .WithMany("ClassSections")
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TSCSP.Core.Models.Classroom.Courses", "Course")
+                        .WithMany("ClassSections")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TSCSP.Core.Models.Profiles.TeacherCR", "Teacher")
+                        .WithMany("ClassSections")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Classroom");
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("TSCSP.Core.Models.Classroom.Classroom", b =>
+                {
+                    b.Navigation("ClassSections");
+                });
+
+            modelBuilder.Entity("TSCSP.Core.Models.Classroom.Courses", b =>
+                {
+                    b.Navigation("ClassSections");
+                });
+
+            modelBuilder.Entity("TSCSP.Core.Models.Profiles.TeacherCR", b =>
+                {
+                    b.Navigation("ClassSections");
                 });
 #pragma warning restore 612, 618
         }

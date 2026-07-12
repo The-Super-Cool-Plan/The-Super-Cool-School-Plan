@@ -12,16 +12,20 @@
   <ItemGroup>
     <Compile Remove="AccountController\**" />
     <Compile Remove="Account\**" />
-    <Compile Remove="Models\Classroom\**" />
+    <Compile Remove="Pages\Students\**" />
+    <Compile Remove="Pages\Teachers\**" />
     <Content Remove="AccountController\**" />
     <Content Remove="Account\**" />
-    <Content Remove="Models\Classroom\**" />
+    <Content Remove="Pages\Students\**" />
+    <Content Remove="Pages\Teachers\**" />
     <EmbeddedResource Remove="AccountController\**" />
     <EmbeddedResource Remove="Account\**" />
-    <EmbeddedResource Remove="Models\Classroom\**" />
+    <EmbeddedResource Remove="Pages\Students\**" />
+    <EmbeddedResource Remove="Pages\Teachers\**" />
     <None Remove="AccountController\**" />
     <None Remove="Account\**" />
-    <None Remove="Models\Classroom\**" />
+    <None Remove="Pages\Students\**" />
+    <None Remove="Pages\Teachers\**" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Services\CollectionDbContextDesignTimeFactory.cs" />
